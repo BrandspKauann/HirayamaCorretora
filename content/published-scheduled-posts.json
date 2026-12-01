@@ -2,15 +2,22 @@
   {
     "slug": "danos-eletricos-seguro-residencial-aparelho-queimado",
     "title": "Danos elétricos: o seguro residencial cobre aparelho queimado?",
-    "description": "Antes de contar com a indenização, confira a cobertura, os limites e os documentos da apólice. Entenda o que avaliar na proteção da sua casa.",
+    "description": "Aparelho queimado? Veja como conferir na apólice a cobertura de danos elétricos, o que pode ficar de fora e quais informações reunir para avisar a seguradora.",
     "category": "Seguro residencial",
     "imageAlt": "Morador e técnico observam televisão desligada em uma sala; imagem ilustrativa gerada por IA",
-    "openingTitle": "O nome do seguro não responde por todas as situações.",
+    "openingTitle": "Como conferir se o aparelho e o dano estão cobertos",
     "intro": [
-      "A televisão para de funcionar depois de uma ocorrência elétrica. A primeira reação é procurar a nota fiscal e perguntar se o seguro da casa resolve. A resposta começa em outro documento: a apólice. Ter um seguro residencial não confirma, sozinho, que aquele equipamento e aquele evento estarão protegidos.",
-      "O assunto merece atenção antes de acontecer um problema, quando ainda é possível comparar condições com tranquilidade. Este guia organiza essa conversa sem prometer ressarcimento nem transformar qualquer defeito em sinistro coberto."
+      "Aparelho queimado pode estar coberto quando a apólice inclui danos elétricos e o equipamento e a causa da falha se encaixam nas condições contratadas. Procure a cobertura de danos elétricos na apólice e confira, nas condições do seguro, quais aparelhos e situações entram na cobertura, as exclusões, o limite de indenização e a franquia, se houver.",
+      "Para avisar a seguradora, tenha o número da apólice, identifique o aparelho e anote quando e como a falha aconteceu. Guarde a nota fiscal, se tiver, e registre fotos do que for visível quando for seguro fazê-lo. Antes de contratar o reparo ou descartar o aparelho, pergunte à seguradora se ela precisa de orçamento, laudo ou outros documentos."
     ],
     "sections": [
+      {
+        "heading": "Como conferir se o aparelho e o dano estão cobertos",
+        "paragraphs": [
+          "Aparelho queimado pode estar coberto quando a apólice inclui danos elétricos e o equipamento e a causa da falha se encaixam nas condições contratadas. Procure a cobertura de danos elétricos na apólice e confira, nas condições do seguro, quais aparelhos e situações entram na cobertura, as exclusões, o limite de indenização e a franquia, se houver.",
+          "Para avisar a seguradora, tenha o número da apólice, identifique o aparelho e anote quando e como a falha aconteceu. Guarde a nota fiscal, se tiver, e registre fotos do que for visível quando for seguro fazê-lo. Antes de contratar o reparo ou descartar o aparelho, pergunte à seguradora se ela precisa de orçamento, laudo ou outros documentos."
+        ]
+      },
       {
         "heading": "Incêndio e dano elétrico não são a mesma cobertura",
         "paragraphs": [
@@ -78,6 +85,14 @@
       "editorial": true,
       "sections": [
         {
+          "id": "como-conferir-a-cobertura",
+          "title": "Como conferir se o aparelho e o dano estão cobertos",
+          "paragraphs": [
+            "Aparelho queimado pode estar coberto quando a apólice inclui danos elétricos e o equipamento e a causa da falha se encaixam nas condições contratadas. Procure a cobertura de danos elétricos na apólice e confira, nas condições do seguro, quais aparelhos e situações entram na cobertura, as exclusões, o limite de indenização e a franquia, se houver.",
+            "Para avisar a seguradora, tenha o número da apólice, identifique o aparelho e anote quando e como a falha aconteceu. Guarde a nota fiscal, se tiver, e registre fotos do que for visível quando for seguro fazê-lo. Antes de contratar o reparo ou descartar o aparelho, pergunte à seguradora se ela precisa de orçamento, laudo ou outros documentos."
+          ]
+        },
+        {
           "id": "secao-1",
           "title": "Incêndio e dano elétrico não são a mesma cobertura",
           "paragraphs": [
@@ -130,8 +145,10 @@
           "label": "Converse com a Hirayama sobre sua proteção"
         }
       ],
-      "sourcesCheckedAt": "18 de novembro de 2026"
-    }
+      "sourcesCheckedAt": "1º de dezembro de 2026",
+      "note": "A cobertura e a documentação do sinistro dependem das condições contratadas."
+    },
+    "updatedAt": "2026-12-01T05:28:59.442Z"
   },
   {
     "slug": "granizo-seguro-auto-cobertura-franquia",
