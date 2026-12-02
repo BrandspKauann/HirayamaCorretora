@@ -1150,7 +1150,7 @@ function renderHome(item, posts = []) {
       label: 'Método Platinum',
       primaryHref: consortiumSiteUrl,
       primaryLabel: 'Simular consórcio',
-      secondaryHref: '/consórcio/',
+      secondaryHref: '/consorcio/',
       secondaryLabel: 'Ver detalhes',
       points: platinumAutoSteps,
       badges: platinumAutoPartners.map(([title]) => title)
@@ -1321,7 +1321,7 @@ function renderHome(item, posts = []) {
           <p>Consórcio entra quando existe objetivo, prazo e estratégia. A Hirayama organiza imóveis, automóveis e investimentos em uma leitura de grupo, lance e acompanhamento para reduzir decisões no escuro.</p>
           <div class="consortium-focus-actions">
             <a class="btn" href="${escapeHtml(consortiumSiteUrl)}" target="_blank" rel="noopener">Simular consórcio</a>
-            <a class="btn secondary" href="/consórcio/">Entender o método</a>
+            <a class="btn secondary" href="/consorcio/">Entender o método</a>
           </div>
         </div>
         <div class="consortium-focus-map" aria-label="Caminhos do Consórcio Platinum">
