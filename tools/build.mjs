@@ -203,7 +203,14 @@ const navLabels = new Set([
 
 const ctaWords = /whatsapp|cote|cotação|solicite|simule|visitem|baixar|enviar|cotador|porto|suporte/i;
 const assetMap = new Map();
-const documentMap = new Map();
+// The legacy Wix paths on the current hostname return 404. Keep the original PDFs.
+const documentMap = new Map([
+  ['https://www.hirayamacorretora.com.br/_files/ugd/6cc8e4_94bef9eb1db341389fb09745a5497f7f.pdf', 'https://static.wixstatic.com/ugd/6cc8e4_94bef9eb1db341389fb09745a5497f7f.pdf'],
+  ['https://www.hirayamacorretora.com.br/_files/ugd/6cc8e4_9681072daf0d4f2bb7ef8a8e847ef5ac.pdf', 'https://static.wixstatic.com/ugd/6cc8e4_9681072daf0d4f2bb7ef8a8e847ef5ac.pdf'],
+  ['https://www.hirayamacorretora.com.br/_files/ugd/6cc8e4_bc2a4fd6664b4120aba2f271fb8a4dad.pdf', 'https://static.wixstatic.com/ugd/6cc8e4_bc2a4fd6664b4120aba2f271fb8a4dad.pdf'],
+  ['https://www.hirayamacorretora.com.br/_files/ugd/6cc8e4_5551beae42904124aa7ab58f866a6543.pdf', 'https://static.wixstatic.com/ugd/6cc8e4_5551beae42904124aa7ab58f866a6543.pdf'],
+  ['https://www.hirayamacorretora.com.br/_files/ugd/6cc8e4_099da0dfd89d48038d6d8e7a9fb86ec6.pdf', 'https://static.wixstatic.com/ugd/6cc8e4_099da0dfd89d48038d6d8e7a9fb86ec6.pdf'],
+]);
 
 async function exists(file) {
   try {
