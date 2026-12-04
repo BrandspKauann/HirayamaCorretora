@@ -170,10 +170,14 @@ const resetConsent = (form) => {
 };
 
 const EXIT_INTENT_SESSION_KEY = 'hirayama_exit_intent_shown';
+const LEADS_ENDPOINT = 'https://gestao-sites-two.vercel.app/api/leads/formspree/hirayama-corretora';
+const leadAttempts = new WeakMap();
+const pendingLeadForms = new WeakSet();
 
 document.querySelectorAll('[data-contact-form]').forEach((form) => {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (pendingLeadForms.has(form)) return;
     const button = form.querySelector('button[type="submit"]');
     const defaultText = button?.textContent || 'Enviar solicitação';
     const data = new FormData(form);
@@ -207,20 +211,28 @@ document.querySelectorAll('[data-contact-form]').forEach((form) => {
       return;
     }
 
+    pendingLeadForms.add(form);
     try {
       if (button) {
         button.disabled = true;
         button.textContent = 'Enviando...';
       }
-      const response = await fetch(form.action, {
+      const formId = form.closest('[data-exit-popup]') ? 'popup_hirayama' : 'contato_hirayama';
+      const fields = Object.fromEntries(data);
+      const signature = JSON.stringify(fields);
+      const previous = leadAttempts.get(form);
+      const submissionId = previous?.signature === signature ? previous.submissionId : crypto.randomUUID();
+      leadAttempts.set(form, { signature, submissionId });
+      const response = await fetch(LEADS_ENDPOINT, {
         method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: data
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ formId, submissionId, fields })
       });
       const payload = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        throw new Error(payload.error || 'Não foi possível enviar agora. Tente novamente ou fale pelo WhatsApp.');
+      if (!response.ok || payload.accepted !== true) {
+        throw new Error('Não foi possível confirmar o envio. Tente novamente ou fale pelo WhatsApp.');
       }
+      leadAttempts.delete(form);
       setFormStatus(form, 'Recebemos sua solicitação. A Hirayama vai retornar em breve.', 'success');
       form.reset();
       resetConsent(form);
@@ -235,6 +247,7 @@ document.querySelectorAll('[data-contact-form]').forEach((form) => {
     } catch (error) {
       setFormStatus(form, error?.message || 'Não foi possível enviar agora. Tente novamente.', 'error');
     } finally {
+      pendingLeadForms.delete(form);
       if (button) {
         button.disabled = false;
         button.textContent = defaultText;
