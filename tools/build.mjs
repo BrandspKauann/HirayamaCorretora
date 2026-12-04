@@ -33,7 +33,7 @@ const heroSideGallery = [
 ];
 const ewertonPhoto = '/assets/people/ewerton-hirayama.jpg';
 const customFavicon = '/assets/favicon/favicon.png';
-const formspreeEndpoint = 'https://formspree.io/f/mqevdnjo';
+const hubLeadEndpoint = 'https://gestao-sites-two.vercel.app/api/leads/forms/hirayama-corretora';
 const whatsappSiteMessage = 'Olá, vim do site Hirayama Corretora e gostaria de falar com a equipe.';
 const whatsappAutoMessage = 'Olá, vim do site Hirayama Corretora e quero cotação de seguro auto.';
 
@@ -850,8 +850,8 @@ function renderServiceOptions(defaultValue = 'diagnostico') {
 }
 
 function renderContactForm({ source = 'site', compact = false } = {}) {
-  return `<form class="contact-form${compact ? ' contact-form-compact' : ''}" action="${escapeHtml(formspreeEndpoint)}" method="POST" data-contact-form>
-        <input type="hidden" name="_subject" value="[Site Hirayama Corretora] Novo contato">
+  const formId = source === 'popup_saida' ? 'popup_hirayama' : 'contato_hirayama';
+  return `<form class="contact-form${compact ? ' contact-form-compact' : ''}" action="${escapeHtml(hubLeadEndpoint + '?formId=' + formId)}" method="POST" data-contact-form>
         <input type="hidden" name="site_id" value="hirayama_corretora">
         <input type="hidden" name="origem" value="${escapeHtml(source)}">
         <label>Nome<input name="nome" autocomplete="name" required></label>
@@ -6169,7 +6169,7 @@ const resetConsent = (form) => {
 };
 
 const EXIT_INTENT_SESSION_KEY = 'hirayama_exit_intent_shown';
-const LEADS_ENDPOINT = 'https://gestao-sites-two.vercel.app/api/leads/formspree/hirayama-corretora';
+const LEADS_ENDPOINT = 'https://gestao-sites-two.vercel.app/api/leads/forms/hirayama-corretora';
 const leadAttempts = new WeakMap();
 const pendingLeadForms = new WeakSet();
 
@@ -6182,28 +6182,17 @@ document.querySelectorAll('[data-contact-form]').forEach((form) => {
     const data = new FormData(form);
     const serviceSelect = form.querySelector('select[name="servico"]');
     const serviceLabel = serviceSelect?.selectedOptions?.[0]?.textContent?.trim() || String(data.get('servico') || '');
-    const name = String(data.get('nome') || '').trim();
-    const email = String(data.get('email') || '').trim();
-    const phone = String(data.get('telefone') || '').trim();
-    const message = String(data.get('message') || '').trim();
-    const source = String(data.get('origem') || 'site').trim();
-    data.set('_page_url', location.href);
-    data.set('_replyto', email);
-    data.set('_subject', '[Site Hirayama Corretora] ' + (serviceLabel || 'Novo contato') + (name ? ' - ' + name : ''));
     data.set('servico_nome', serviceLabel);
-    data.set('message', [
-      'Novo contato pelo site Hirayama Corretora.',
-      '',
-      'Nome: ' + name,
-      'Email: ' + email,
-      'Telefone: ' + phone,
-      'Serviço desejado: ' + serviceLabel,
-      'Origem: ' + source,
-      'Página: ' + location.href,
-      '',
-      'Mensagem:',
-      message || 'Quero falar com a Hirayama Corretora.'
-    ].join('\\n'));
+    const page = new URL(location.href);
+    data.set('page_path', page.pathname);
+    for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) {
+      const value = page.searchParams.get(key)?.trim();
+      if (value) data.set(key, value.slice(0, 160));
+    }
+    if (document.referrer) {
+      try { data.set('referrer_domain', new URL(document.referrer).hostname); }
+      catch { /* No usable referral information. */ }
+    }
 
     if (!data.get('servico')) {
       setFormStatus(form, 'Selecione o serviço para a equipe entender melhor sua necessidade.', 'error');

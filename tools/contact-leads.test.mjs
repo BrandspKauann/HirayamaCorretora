@@ -21,11 +21,12 @@ test("contact and exit popup confirm only a Hub receipt and preserve the ID on r
     document: { querySelectorAll: () => forms },
     FormData: class extends Map { constructor(form) { super(form.fields); } },
     crypto: { randomUUID },
-    location: { href: "https://www.hirayamacorretora.com.br/" },
+    URL,
+    location: { href: "https://www.hirayamacorretora.com.br/cote-agora/?utm_source=linkedin" },
     window: { setTimeout() {} },
     sessionStorage: { setItem() {} },
     async fetch(url, request) {
-      assert.equal(url, "https://gestao-sites-two.vercel.app/api/leads/formspree/hirayama-corretora");
+      assert.equal(url, "https://gestao-sites-two.vercel.app/api/leads/forms/hirayama-corretora");
       submissions.push(JSON.parse(request.body));
       return Response.json({ accepted: submissions.length > 1 });
     },
@@ -41,4 +42,6 @@ test("contact and exit popup confirm only a Hub receipt and preserve the ID on r
   assert.equal(submissions[0].submissionId, submissions[1].submissionId);
   assert.notEqual(submissions[1].submissionId, submissions[2].submissionId);
   assert.equal(submissions[0].fields.email, "quote@example.invalid");
+  assert.equal(submissions[0].fields.page_path, "/cote-agora/");
+  assert.equal(submissions[0].fields.utm_source, "linkedin");
 });
