@@ -1,5 +1,105 @@
 [
   {
+    "slug": "plano-saude-empresarial-equipes-varias-cidades",
+    "title": "Plano de saúde empresarial para equipes em cidades diferentes",
+    "seoTitle": "Plano de saúde empresarial em várias cidades | Hirayama",
+    "description": "Compare planos de saúde empresariais para equipes em cidades diferentes. Veja como conferir abrangência, rede e as condições de cada proposta.",
+    "category": "Plano de saúde",
+    "status": "published",
+    "editorial": true,
+    "authorOrganization": true,
+    "author": "Hirayama Corretora",
+    "publishAt": "2026-12-09T12:02:26Z",
+    "publishedAt": "2026-12-09T12:02:26Z",
+    "image": "plano-saude-empresarial-equipes-varias-cidades.webp",
+    "imageAlt": "Dois profissionais de RH analisam um mapa do Brasil e documentos de benefícios em uma sala de reunião.",
+    "visualAlt": "Dois profissionais de RH analisam um mapa do Brasil e documentos de benefícios em uma sala de reunião.",
+    "readTime": 4,
+    "minutes": "4 min de leitura",
+    "keywords": [
+      "plano de saúde empresarial",
+      "plano de saúde para filiais",
+      "rede credenciada por cidade"
+    ],
+    "tags": [
+      "#PlanoDeSaúdeEmpresarial",
+      "#GestãoDeBenefícios",
+      "#HirayamaCorretora"
+    ],
+    "hashtags": [
+      "#PlanoDeSaúdeEmpresarial",
+      "#GestãoDeBenefícios",
+      "#HirayamaCorretora"
+    ],
+    "articleContent": {
+      "editorial": true,
+      "sections": [
+        {
+          "id": "mapa",
+          "title": "Monte um mapa antes de pedir propostas",
+          "paragraphs": [
+            "Em uma empresa com equipes em diferentes cidades, uma proposta pode funcionar bem na sede e oferecer poucas opções úteis perto de uma filial. Antes de comparar mensalidades, vale pedir a mesma coisa a todas as operadoras ou corretoras consultadas: quais municípios o produto atende e onde os colaboradores encontrariam os serviços de que precisam.",
+            "O RH pode começar com um quadro simples: cidade e estado de cada unidade, número estimado de titulares e dependentes e localidades onde o acompanhamento de saúde aconteceria na prática. Em equipes híbridas, inclua as cidades onde as pessoas de fato vivem. No primeiro levantamento, trabalhar com totais por praça costuma ser suficiente para orientar a conversa, sem circular nomes ou prontuários.",
+            "Separe os locais de uso contínuo daqueles em que há apenas visitas ocasionais. No caso ilustrativo de uma sede em São Paulo, uma equipe em Campinas e colaboradores remotos em Sorocaba, as três cidades entram no mapa. Uma proposta baseada apenas no endereço da sede não esclarece como ficaria o atendimento nas demais praças."
+          ]
+        },
+        {
+          "id": "rede-por-cidade",
+          "title": "Confira a rede para o mesmo produto em cada cidade",
+          "paragraphs": [
+            "A ANS orienta conferir a área geográfica no contrato. A abrangência pode ser municipal, por grupo de municípios, estadual, por grupo de estados ou nacional. Depois de identificar a abrangência, peça a rede vinculada ao produto oferecido, com o nome e o registro na ANS quando disponíveis. A rede de uma operadora pode variar de um produto para outro.",
+            "Em cada cidade, solicite exemplos de onde buscar consultas, exames, atendimento de urgência e, se a proposta incluir cobertura hospitalar, internação. Vale confirmar a unidade e o tipo de serviço no material da operadora. Um hospital indicado para internação, por exemplo, não resolve por si só a necessidade de um laboratório acessível no dia a dia."
+          ]
+        },
+        {
+          "id": "comparacao",
+          "title": "Coloque as propostas na mesma base",
+          "paragraphs": [
+            "Peça às operadoras que usem a mesma população estimada e identifiquem o que entra em cada cotação: titulares, dependentes, acomodação, coparticipação, condições de inclusão e rede por produto. Guarde a data da consulta da rede e leve as dúvidas para resposta escrita. Assim, o financeiro consegue comparar o custo e o RH consegue explicar o que cada alternativa oferece à equipe.",
+            "Se uma proposta atender bem duas cidades e deixar a terceira sem a rede esperada, registre essa diferença antes de avançar. A análise pode prosseguir com outras alternativas e com o detalhamento da condição comercial, da administração do benefício e da rotina de atendimento."
+          ]
+        },
+        {
+          "id": "analise-empresarial",
+          "title": "Leve as cidades e a quantidade de vidas à conversa",
+          "paragraphs": [
+            "Se a empresa estiver revendo o contrato ou contratando o benefício pela primeira vez, leve a relação de cidades, a quantidade aproximada de pessoas e a data prevista para decidir. Com essas informações, a Hirayama pode começar a comparação pela operação real da empresa."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "ANS: Área de cobertura e rede de atendimento",
+          "url": "https://www.gov.br/ans/pt-br/assuntos/consumidor/o-que-o-seu-plano-de-saude-deve-cobrir-1"
+        },
+        {
+          "label": "ANS: Guia de planos",
+          "url": "https://www.gov.br/ans/pt-br/acesso-a-informacao/guia-de-planos/guia-de-planos"
+        },
+        {
+          "label": "ANS: Orientação sobre planos coletivos empresariais",
+          "url": "https://www.gov.br/ans/pt-br/assuntos/contratacao-e-troca-de-plano/dicas-de-como-escolher-um-plano-de-saude-1/formas-de-contratacao-de-planos-de-saude-1/planos-coletivos-por-adesao-e-empresariais"
+        }
+      ],
+      "related": [
+        {
+          "label": "critérios além do preço no plano empresarial",
+          "url": "https://www.hirayamacorretora.com.br/post/plano-saude-empresarial-preco-nao-basta/"
+        },
+        {
+          "label": "como preparar a renovação",
+          "url": "https://www.hirayamacorretora.com.br/post/reajuste-plano-saude-empresarial-como-preparar/"
+        },
+        {
+          "label": "Conversar sobre o plano de saúde da empresa",
+          "url": "https://www.hirayamacorretora.com.br/cote-agora/"
+        }
+      ],
+      "sourcesCheckedAt": "9 de dezembro de 2026",
+      "note": "As condições dependem do produto e da proposta consultada."
+    }
+  },
+  {
     "slug": "seguro-residencial-ferias-casa-vazia",
     "title": "Vai viajar nas férias? O que conferir no seguro residencial antes de sair",
     "seoTitle": "Seguro residencial nas férias: o que conferir na apólice",
