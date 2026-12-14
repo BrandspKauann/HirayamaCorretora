@@ -26,19 +26,66 @@ if (slides.length > 1) {
   }, 4200);
 }
 
-document.querySelectorAll('[data-hero-bg-rotator]').forEach((rotator) => {
-  const bgSlides = [...rotator.querySelectorAll('.hero-bg-slide')];
-  const bgActions = [...document.querySelectorAll('[data-hero-bg-action]')];
-  let bgIndex = 0;
-  if (bgSlides.length <= 1) return;
+document.querySelectorAll('.hero-gallery').forEach((gallery) => {
+  const scenes = [...gallery.querySelectorAll('.hero-scene')];
+  const dots = [...gallery.querySelectorAll('[aria-pressed]')];
+  const playback = gallery.querySelector('.hero-playback');
+  const socials = document.querySelector('.floating-socials');
+  if (socials && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      socials.classList.toggle('is-over-hero', entry.isIntersecting);
+    });
+    observer.observe(gallery.closest('.home-hero'));
+  }
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = motion.matches;
+  let current = 0;
+  let timer;
 
-  setInterval(() => {
-    bgSlides[bgIndex].classList.remove('active');
-    bgActions[bgIndex]?.classList.remove('active');
-    bgIndex = (bgIndex + 1) % bgSlides.length;
-    bgSlides[bgIndex].classList.add('active');
-    bgActions[bgIndex]?.classList.add('active');
-  }, 3000);
+  function show(index) {
+    scenes[current].classList.remove('active');
+    scenes[current].inert = true;
+    dots[current].setAttribute('aria-pressed', 'false');
+    current = index;
+    scenes[index].inert = false;
+    scenes[index].classList.add('active');
+    dots[index].setAttribute('aria-pressed', 'true');
+  }
+
+  function schedule() {
+    clearInterval(timer);
+    const label = paused ? 'Reproduzir imagens' : 'Pausar imagens';
+    playback.title = label;
+    playback.setAttribute('aria-label', label);
+    playback.classList.toggle('paused', paused);
+    if (paused || document.hidden) return;
+    timer = setInterval(() => {
+      // Keep the link stable while someone is reading or following it.
+      if (scenes[current].querySelector('a').matches(':hover, :focus')) return;
+      for (let step = 1; step < scenes.length; step++) {
+        const next = (current + step) % scenes.length;
+        if (scenes[next].querySelector('img').naturalWidth) {
+          show(next);
+          break;
+        }
+      }
+    }, 3000);
+  }
+
+  dots.forEach((dot, index) => dot.addEventListener('click', () => {
+    show(index);
+    schedule();
+  }));
+  playback.addEventListener('click', () => {
+    paused = !paused;
+    schedule();
+  });
+  motion.addEventListener('change', () => {
+    paused = motion.matches;
+    schedule();
+  });
+  document.addEventListener('visibilitychange', schedule);
+  schedule();
 });
 
 document.querySelectorAll('[data-service-carousel]').forEach((viewport) => {
