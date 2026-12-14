@@ -238,5 +238,388 @@
     "outline": ["Dados que ajudam a começar", "Leitura de sinistralidade com contexto", "Rede, perfil e comunicação", "Cenários antes da negociação"],
     "faq": ["Sinistralidade explica sozinha o reajuste?", "Quando iniciar a revisão da renovação?"],
     "draftNotes": "Não fazer promessa de redução de reajuste; posicionar como método de análise e negociação."
+  },
+  {
+    "status": "draft",
+    "action": "new",
+    "title": "Plano de saúde após demissão: quem pode continuar e quais alternativas avaliar?",
+    "slug": "plano-de-saude-apos-demissao-quem-pode-continuar",
+    "category": "Planos de saúde",
+    "priority": "high",
+    "metaDescription": "Entenda quem pode manter o plano de saúde após a demissão, como calcular o prazo, o que pedir ao RH e quando avaliar a portabilidade de carências.",
+    "keywords": [
+      "plano de saúde após demissão",
+      "demissão sem justa causa",
+      "coparticipação",
+      "portabilidade de carências"
+    ],
+    "searchIntent": "informacional",
+    "outline": [
+      "Quem pode ficar no plano da empresa?",
+      "Duas datas que vale registrar por escrito",
+      "Quanto custa manter a família?",
+      "Quando faz sentido avaliar a portabilidade?"
+    ],
+    "faq": [
+      "Pedi demissão. Ainda posso avaliar portabilidade?",
+      "Os dependentes precisam sair imediatamente?"
+    ],
+    "draftNotes": "Priorizar na revisão. Tratar aposentadoria, acordos coletivos e controvérsias trabalhistas separadamente.",
+    "articleContent": {
+      "summary": "O último holerite mostra um desconto de R$ 180 pelo plano. Quanto vai custar continuar? Antes de fazer as contas, descubra se o valor pagava parte da mensalidade ou se veio das consultas daquele mês. Essa diferença pode mudar as opções da família.",
+      "sections": [
+        {
+          "title": "Quem pode ficar no plano da empresa?",
+          "paragraphs": [
+            "Na demissão sem justa causa, a ANS prevê a possibilidade de permanência para quem contribuía para a mensalidade do próprio plano empresarial e assume o pagamento integral. O benefício precisa continuar disponível aos empregados ativos. Um novo emprego que dê acesso a outro plano de saúde também pode encerrar essa permanência.",
+            "Peça ao RH a discriminação dos descontos. Pagar apenas coparticipação por consultas e exames não conta como contribuição para essa regra. Se o contrato mudou de operadora, peça o histórico de contribuições dos períodos anteriores."
+          ]
+        },
+        {
+          "title": "Duas datas que vale registrar por escrito",
+          "paragraphs": [
+            "A primeira é o dia em que a empresa comunica o direito à manutenção. A partir dessa comunicação, há até 30 dias para formalizar a opção com o empregador. Guarde uma cópia da resposta e o comprovante de recebimento.",
+            "A segunda é a data prevista para o fim da cobertura. Para o demitido sem justa causa, a permanência corresponde a um terço do período de contribuição, com mínimo de seis e máximo de 24 meses. Quem contribuiu durante 36 meses teria, nesse exemplo, 12 meses de permanência, desde que continue atendendo às condições."
+          ]
+        },
+        {
+          "title": "Quanto custa manter a família?",
+          "paragraphs": [
+            "Imagine que o titular pagava R$ 180 por mês e a empresa completava R$ 540. Sem o subsídio, o custo de referência do titular passa a R$ 720. Some o valor dos dependentes que vão ficar e estime a coparticipação com base nos últimos meses. Peça a proposta efetiva ao RH antes de decidir.",
+            "Se alguém já tem cirurgia agendada, confirme a validade da autorização e o hospital na modalidade oferecida. Uma diferença pequena de mensalidade pode deixar de compensar quando a alternativa exige mudar de equipe ou viajar para atendimento."
+          ]
+        },
+        {
+          "title": "Quando faz sentido avaliar a portabilidade?",
+          "paragraphs": [
+            "Se a permanência ficar cara ou você não preencher os requisitos, consulte o Guia ANS assim que receber a comunicação de desligamento. Na hipótese de perda do vínculo, a cartilha da ANS prevê 60 dias a partir da ciência do fim do vínculo para pedir a portabilidade. Esse prazo tem finalidade diferente dos 30 dias para optar pela manutenção.",
+            "Leve ao RH uma pergunta objetiva. “Até que dia eu e meus dependentes temos atendimento, qual é o preço integral por pessoa e como formalizo minha decisão?” Com a resposta, compare a data de início, a rede, os valores e as carências da alternativa antes de cancelar a cobertura existente."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Pedi demissão. Ainda posso avaliar portabilidade?",
+          "Sim. A ANS prevê a análise da portabilidade por perda do vínculo também no desligamento a pedido. Confirme o prazo e os requisitos do plano de destino."
+        ],
+        [
+          "Os dependentes precisam sair imediatamente?",
+          "Se o titular optar pela manutenção e preencher as condições, pode manter o grupo familiar que já estava inscrito. Solicite o custo individual de cada dependente."
+        ]
+      ],
+      "internalLinks": [
+        "/post/portabilidade-plano-saude-quando-analisar/",
+        "/post/carta-de-permanência-de-plano-de-saúde-o-que-é-e-para-que-serve/"
+      ],
+      "sources": [
+        "https://www.gov.br/ans/pt-br/assuntos/consumidor/aposentados-e-demitidos",
+        "https://www.gov.br/ans/pt-br/arquivos/assuntos/consumidor/caminho-do-consumidor/Cartilha_Direitos_Aposentados_Demitidos_2026.pdf",
+        "https://www.gov.br/ans/pt-br/arquivos/assuntos/consumidor/caminho-do-consumidor/jornada-do-beneficiario-defeso.pdf"
+      ]
+    }
+  },
+  {
+    "status": "draft",
+    "action": "update",
+    "title": "ANS tem WhatsApp? Conheça os canais oficiais e como registrar uma reclamação",
+    "slug": "como-abrir-uma-reclamação-na-ans",
+    "category": "Planos de saúde",
+    "metaDescription": "Confira se a ANS recebe reclamações por WhatsApp, veja o telefone e os canais oficiais e saiba como usar o protocolo da operadora para acompanhar o pedido.",
+    "keywords": [
+      "ANS tem WhatsApp",
+      "telefone ANS",
+      "registrar reclamação na ANS",
+      "acompanhar protocolo ANS"
+    ],
+    "searchIntent": "informacional",
+    "outline": [
+      "Qual canal usar para cada situação?",
+      "Como identificar um número enviado por mensagem",
+      "Como descrever o que falta resolver",
+      "Como acompanhar a resposta"
+    ],
+    "faq": [
+      "Posso registrar a reclamação pelo WhatsApp da corretora?",
+      "E se a operadora não fornecer um protocolo?"
+    ],
+    "draftNotes": "Revisar o conteúdo de ans-complaint.mjs no endereço atual. Conferir os contatos no portal antes de publicar.",
+    "articleContent": {
+      "summary": "A ANS não lista o WhatsApp entre os canais para registrar reclamações sobre planos de saúde. Use o Disque ANS ou acesse o atendimento eletrônico pelo portal gov.br. O WhatsApp da Hirayama atende clientes da corretora e não gera protocolo da agência.",
+      "sections": [
+        {
+          "title": "Qual canal usar para cada situação?",
+          "paragraphs": [
+            "Se você precisa localizar um prestador ou verificar uma autorização, comece pela central indicada na carteirinha do seu plano. Informe o produto, a cidade e o que precisa resolver. Anote o número do atendimento e a data da resposta prevista.",
+            "Se o problema continuar, ligue para o Disque ANS pelo 0800 701 9656, em dias úteis, das 8h às 20h, exceto feriados nacionais. Pelo portal da agência, você também encontra o atendimento eletrônico e as opções presenciais. Para pessoas com deficiência auditiva, a ANS informa o número 0800 021 2105."
+          ]
+        },
+        {
+          "title": "Como identificar um número enviado por mensagem",
+          "paragraphs": [
+            "Um perfil pode exibir a marca da agência e copiar textos oficiais. Abra o portal da ANS por conta própria e confira a lista de canais. O botão de compartilhar uma página pelo WhatsApp apenas envia o link da página a outra pessoa.",
+            "Evite mandar carteirinha, laudo ou documento de identificação a um contato que você não conseguiu confirmar. Em plano empresarial, o RH pode ajudar a identificar a operadora sem precisar receber os dados clínicos do beneficiário."
+          ]
+        },
+        {
+          "title": "Como descrever o que falta resolver",
+          "paragraphs": [
+            "Separe o nome da operadora, a identificação do plano, o protocolo e a sequência de contatos. Diga qual resposta recebeu e qual parte do problema continua em aberto. Anexe documentos somente no ambiente oficial e quando forem necessários.",
+            "Um exemplo de relato seria “Pedi uma opção de atendimento em Campinas no dia 3. A central indicou duas clínicas no protocolo informado. Liguei para ambas no dia 4 e nenhuma atende o meu produto. Preciso de uma indicação válida.” Esse formato mostra o que já foi tentado e facilita a conferência."
+          ]
+        },
+        {
+          "title": "Como acompanhar a resposta",
+          "paragraphs": [
+            "Guarde o registro da ANS separado do protocolo da operadora. Volte à área de acompanhamento da agência e confira as mensagens recebidas. Se a operadora indicar outro local, confirme com o prestador o endereço, o produto e a disponibilidade antes de encerrar o assunto.",
+            "Se a mesma dificuldade se repetir, registre as datas e as unidades envolvidas. Na próxima revisão do benefício, o RH pode comparar a rede anunciada com os locais em que a equipe realmente consegue atendimento."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Posso registrar a reclamação pelo WhatsApp da corretora?",
+          "A Hirayama pode ajudar a interpretar a proposta e a rede. O registro perante a ANS é feito pelos canais da própria agência."
+        ],
+        [
+          "E se a operadora não fornecer um protocolo?",
+          "Guarde data, horário, canal e eventual comprovante da tentativa. Explique a situação ao Disque ANS e peça orientação para prosseguir."
+        ]
+      ],
+      "internalLinks": [
+        "/post/plano-descredenciou-hospital-o-que-conferir/"
+      ],
+      "sources": [
+        "https://www.gov.br/ans/pt-br/canais_atendimento/canais-de-atendimento-ao-consumidor-1/"
+      ]
+    }
+  },
+  {
+    "status": "draft",
+    "action": "new",
+    "title": "Plano de saúde para MEI: documentos e cuidados antes de contratar",
+    "slug": "plano-de-saude-para-mei-documentos-cuidados",
+    "category": "Planos de saúde empresariais",
+    "metaDescription": "Veja como comprovar a atividade do MEI, quais documentos separar para titular e dependentes e como comparar rede, reajuste e custo anual do plano empresarial.",
+    "keywords": [
+      "plano de saúde para MEI",
+      "documentos plano empresarial",
+      "CNPJ ativo",
+      "plano de saúde dependentes MEI"
+    ],
+    "searchIntent": "informacional e comercial",
+    "outline": [
+      "Há quanto tempo o MEI precisa estar ativo?",
+      "Quais documentos separar?",
+      "Compare o custo de um ano com uso real",
+      "O que acontece no aniversário do contrato?"
+    ],
+    "faq": [
+      "Posso contratar só para mim?",
+      "O plano do MEI pode ter carência?"
+    ],
+    "draftNotes": "Conferir a documentação aceita para o produto e a região. Manter os valores como exemplo hipotético.",
+    "articleContent": {
+      "summary": "O preço anunciado para uma pessoa pode não corresponder ao que o MEI vai pagar para incluir a família. Antes de comparar mensalidades, peça uma proposta com a idade de cada beneficiário, a cidade de atendimento e o número de pessoas que entrarão no contrato.",
+      "sections": [
+        {
+          "title": "Há quanto tempo o MEI precisa estar ativo?",
+          "paragraphs": [
+            "Para a contratação coletiva empresarial por empresário individual, a ANS exige comprovação de pelo menos seis meses de atividade, com inscrição no órgão competente e registro ativo na Receita Federal. Abrir o CNPJ hoje não resolve uma necessidade de cobertura para a semana seguinte.",
+            "Se o cadastro passou por mudança recente, apresente o histórico à operadora e peça uma confirmação de elegibilidade antes de contar com a data de início. Pergunte também qual é o tamanho mínimo de grupo aceito para o produto oferecido."
+          ]
+        },
+        {
+          "title": "Quais documentos separar?",
+          "paragraphs": [
+            "Comece pelo Certificado da Condição de Microempreendedor Individual (CCMEI) e pelo comprovante atualizado da situação cadastral do CNPJ. Peça à operadora a lista de comprovantes que ela aceita para demonstrar o período de atividade.",
+            "Para cada pessoa, separe identificação e CPF. Para dependentes, confirme o documento de vínculo, como certidão de nascimento ou casamento. Se houver empregado, pergunte qual registro do vínculo de trabalho será aceito. Envie os documentos por canal confirmado e só depois de saber para qual proposta serão usados."
+          ]
+        },
+        {
+          "title": "Compare o custo de um ano com uso real",
+          "paragraphs": [
+            "Considere duas propostas para o mesmo grupo. A primeira custa R$ 860 mensais com coparticipação. A segunda custa R$ 990 sem essa cobrança. A diferença é de R$ 1.560 em 12 meses, antes dos reajustes. Se as cobranças por uso ultrapassarem essa diferença, a primeira opção terá custado mais naquele ano.",
+            "Use o número de consultas, exames e sessões da família para estimar os gastos com a tabela da proposta. Confirme também a unidade hospitalar, os serviços disponíveis, a acomodação e as carências por escrito."
+          ]
+        },
+        {
+          "title": "O que acontece no aniversário do contrato?",
+          "paragraphs": [
+            "A operadora volta a conferir a regularidade do empresário e dos vínculos dos dependentes a cada aniversário. Guarde a documentação junto do contrato e mantenha atualizado o e-mail para avisos.",
+            "Antes de encerrar o MEI, confirme como a baixa afeta os beneficiários e estude outras modalidades de contratação. Na comparação anual, coloque o índice de reajuste do grupo ao lado das despesas de uso e das mudanças de rede."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Posso contratar só para mim?",
+          "Confirme se há produto disponível para uma pessoa na sua região e quais são as exigências de adesão. A inscrição como MEI, isoladamente, não confirma a aceitação da proposta."
+        ],
+        [
+          "O plano do MEI pode ter carência?",
+          "Sim. Em grupos com menos de 30 pessoas, confira os prazos previstos no contrato e se existe possibilidade de portabilidade para cada beneficiário."
+        ]
+      ],
+      "internalLinks": [
+        "/post/reajuste-plano-saude-empresarial-como-preparar/",
+        "/post/portabilidade-plano-saude-quando-analisar/"
+      ],
+      "sources": [
+        "https://www.gov.br/ans/pt-br/assuntos/contratacao-e-troca-de-plano/dicas-de-como-escolher-um-plano-de-saude-1/formas-de-contratacao-de-planos-de-saude-1/planos-coletivos-empresariais-contratados-por-empresario-individual"
+      ]
+    }
+  },
+  {
+    "status": "draft",
+    "action": "update",
+    "title": "Plano empresarial com menos de 30 pessoas: como conferir o reajuste?",
+    "slug": "reajuste-plano-saude-empresarial-como-preparar",
+    "category": "Planos de saúde empresariais",
+    "metaDescription": "Confira o reajuste do plano empresarial com menos de 30 beneficiários. Veja onde achar o índice da operadora e como separar o aumento anual de outras cobranças.",
+    "keywords": [
+      "reajuste plano empresarial menos de 30 vidas",
+      "agrupamento de contratos ANS",
+      "memória de cálculo",
+      "reajuste plano PME"
+    ],
+    "searchIntent": "informacional",
+    "outline": [
+      "Conte os beneficiários do contrato",
+      "Onde localizar o percentual correto",
+      "Como reconciliar o boleto com o comunicado",
+      "O que pedir quando a diferença permanece"
+    ],
+    "faq": [
+      "O contrato passou de 29 para 30 pessoas. O reajuste muda de imediato?",
+      "O beneficiário pode solicitar o cálculo depois do aumento?"
+    ],
+    "draftNotes": "Aprofundar a página atual de reajuste, preservando as orientações gerais de renovação. Valores fictícios para conferência.",
+    "articleContent": {
+      "summary": "A operadora comunicou um reajuste de 12%, mas a fatura da empresa subiu 18%. Antes de pedir uma revisão, o financeiro precisa separar a mudança de preço das alterações no grupo e das cobranças por uso. Um cálculo simples ajuda a localizar a diferença.",
+      "sections": [
+        {
+          "title": "Conte os beneficiários do contrato",
+          "paragraphs": [
+            "Uma empresa com 18 empregados no plano e nove dependentes tem 27 beneficiários. Se houver outros vínculos, confira a relação completa e peça à operadora a data usada para a contagem. O total de funcionários da folha pode ser bem diferente do total do contrato.",
+            "Em regra, a operadora reúne os contratos coletivos com menos de 30 beneficiários para calcular um reajuste comum. Nesse agrupamento, a utilização de uma única empresa não explica sozinha o percentual. Confirme o enquadramento do contrato e eventuais exceções antes de aplicar a regra."
+          ]
+        },
+        {
+          "title": "Onde localizar o percentual correto",
+          "paragraphs": [
+            "Procure no site da operadora a área de reajuste de contratos coletivos agrupados. A ANS orienta que o índice divulgado em maio vale até abril do ano seguinte e se aplica no aniversário de cada contrato. Para um aniversário em março, por exemplo, procure a publicação de maio do ano anterior.",
+            "Compare o período e a identificação do contrato com o comunicado recebido. O teto anual divulgado para os planos individuais e familiares não serve de referência direta para validar esse percentual coletivo."
+          ]
+        },
+        {
+          "title": "Como reconciliar o boleto com o comunicado",
+          "paragraphs": [
+            "Imagine mensalidades de R$ 10 mil para um grupo que permaneceu igual. Com reajuste de 12%, a nova base fica em R$ 11.200. Se o boleto vier em R$ 11.800, há R$ 600 a identificar. Verifique coparticipações lançadas com atraso, mudança de faixa etária e acertos de competências anteriores.",
+            "Se houve admissões ou exclusões, refaça a comparação apenas com quem estava nas duas faturas e permaneceu na mesma faixa etária. Confira cada cobrança em coluna própria. Assim o RH consegue explicar ao financeiro quanto veio do reajuste e quanto veio da composição do grupo."
+          ]
+        },
+        {
+          "title": "O que pedir quando a diferença permanece",
+          "paragraphs": [
+            "Solicite o percentual aplicado, a identificação do agrupamento, a memória de cálculo e a metodologia. Segundo a ANS, a operadora deve disponibilizar os dois últimos itens à empresa contratante com pelo menos 30 dias de antecedência da aplicação.",
+            "Na conversa de renovação, leve o valor conferido e a estimativa de gasto anual do grupo. Compare propostas com a mesma base de pessoas e destaque o que mudaria em rede, acomodação e coparticipação. Uma economia aparente na mensalidade pode transferir despesas para os funcionários."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "O contrato passou de 29 para 30 pessoas. O reajuste muda de imediato?",
+          "Peça à operadora a data de apuração, o critério contratual e o enquadramento usado no ciclo. A lista de hoje, sozinha, não esclarece o percentual da última fatura."
+        ],
+        [
+          "O beneficiário pode solicitar o cálculo depois do aumento?",
+          "Sim. A ANS informa que, após a aplicação, o consumidor pode solicitar formalmente o cálculo e a metodologia à administradora ou à operadora, com prazo de até dez dias para fornecimento."
+        ]
+      ],
+      "internalLinks": [
+        "/post/sinistralidade-plano-saude-rh-financeiro/",
+        "/post/plano-saude-empresarial-preco-nao-basta/"
+      ],
+      "sources": [
+        "https://www.gov.br/ans/pt-br/assuntos/consumidor/reajuste-variacao-de-mensalidade/reajuste-anual-de-planos-coletivos"
+      ]
+    }
+  },
+  {
+    "status": "draft",
+    "action": "update",
+    "title": "Seu hospital saiu da rede? O que verificar antes de trocar de plano",
+    "slug": "plano-descredenciou-hospital-o-que-conferir",
+    "category": "Rede e planos de saúde",
+    "metaDescription": "Seu hospital saiu do plano? Confirme a unidade, os serviços afetados, a data da mudança e quais opções de atendimento e portabilidade vale avaliar.",
+    "keywords": [
+      "hospital saiu da rede credenciada",
+      "descredenciamento hospitalar",
+      "mudança de rede ANS",
+      "portabilidade de carências"
+    ],
+    "searchIntent": "informacional",
+    "outline": [
+      "Confira o produto e a unidade exata",
+      "Já existe uma cirurgia ou tratamento marcado?",
+      "A alternativa funciona na prática?",
+      "Quando verificar a portabilidade por mudança de rede"
+    ],
+    "faq": [
+      "O hospital diz que aceita a operadora. Isso basta?",
+      "E se a alternativa indicada também recusar o plano?"
+    ],
+    "draftNotes": "Aprofundar o conteúdo de rede existente. Manter a URL e conferir a regra de portabilidade na data de revisão.",
+    "articleContent": {
+      "summary": "A mensagem dizia que o hospital tinha saído do convênio. Ao ligar, a família descobriu que a unidade seguia fazendo exames, mas o pronto-socorro pediátrico já não atendia aquele plano. O que importa para a decisão é saber qual atendimento mudou, em qual endereço e a partir de quando.",
+      "sections": [
+        {
+          "title": "Confira o produto e a unidade exata",
+          "paragraphs": [
+            "Localize na carteirinha o nome do produto e, se disponível, o número de registro na ANS. No aplicativo da operadora, consulte a rede desse produto e procure o endereço completo da unidade. Uma mesma marca hospitalar pode ter prédios diferentes para internações, exames e emergências.",
+            "Peça o comunicado à operadora e anote o protocolo. Pergunte se houve saída integral, retirada de um serviço ou substituição por outro hospital. Guarde a data efetiva da mudança e a relação de alternativas. Uma busca pelo nome da operadora no site do hospital pode misturar redes de produtos distintos."
+          ]
+        },
+        {
+          "title": "Já existe uma cirurgia ou tratamento marcado?",
+          "paragraphs": [
+            "Tenha à mão o número da autorização, a data agendada e o nome da unidade. Peça à operadora uma resposta por escrito sobre a validade daquela autorização, o local que fará o atendimento e a necessidade de nova documentação. Encaminhe a resposta à equipe responsável pelo agendamento.",
+            "Se houver internação em curso, procure o setor de atendimento do hospital e a operadora para esclarecer a continuidade do cuidado. Uma eventual transferência exige avaliação da equipe assistencial. A comparação de planos pode esperar até que a família saiba como o atendimento será conduzido."
+          ]
+        },
+        {
+          "title": "A alternativa funciona na prática?",
+          "paragraphs": [
+            "Para uma família que usa pediatria, a pergunta pode ser “Essa unidade atende crianças pelo meu produto durante a noite e aos domingos?”. Para quem faz exames periódicos, confirme a disponibilidade do procedimento e se é preciso renovar a autorização.",
+            "Compare o trajeto real, os horários e a forma de agendar. Em planos empresariais, o RH pode mapear os municípios mais afetados e pedir uma relação de alternativas por região, sem coletar diagnósticos ou prontuários dos funcionários."
+          ]
+        },
+        {
+          "title": "Quando verificar a portabilidade por mudança de rede",
+          "paragraphs": [
+            "A ANS prevê uma regra específica para a saída de hospital ou retirada de urgência e emergência hospitalar no município de residência do beneficiário ou de contratação do plano. Nas situações abrangidas, é possível solicitar a portabilidade em até 180 dias da data do descredenciamento, com dispensa dos critérios de permanência mínima e compatibilidade por preço.",
+            "Confirme o enquadramento e os demais requisitos no Guia ANS. A saída isolada de um médico ou laboratório não equivale automaticamente à exclusão hospitalar. Antes de cancelar, confirme por escrito a aceitação, a vigência e o atendimento do hospital desejado no produto de destino."
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "O hospital diz que aceita a operadora. Isso basta?",
+          "Confirme o nome do produto, a unidade e o serviço com a operadora e o hospital. Peça uma resposta específica para a modalidade que consta da carteirinha."
+        ],
+        [
+          "E se a alternativa indicada também recusar o plano?",
+          "Registre o dia, a unidade e o motivo informado. Volte à operadora com o protocolo e peça outra indicação. Se a questão persistir, leve os registros aos canais oficiais da ANS."
+        ]
+      ],
+      "internalLinks": [
+        "/post/como-abrir-uma-reclamação-na-ans/",
+        "/post/portabilidade-plano-saude-quando-analisar/"
+      ],
+      "sources": [
+        "https://www.gov.br/ans/pt-br/assuntos/consumidor/o-que-o-seu-plano-de-saude-deve-cobrir-1",
+        "https://bvsms.saude.gov.br/bvs/saudelegis/ans/2023/res0585_25_08_2023_rep.html"
+      ]
+    }
   }
 ]
