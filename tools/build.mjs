@@ -1,3 +1,4 @@
+import { applySearch } from './apply-search.mjs';
 import { existsSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -872,14 +873,14 @@ function renderContactForm({ source = 'site', compact = false } = {}) {
         <input type="hidden" name="site_id" value="hirayama_corretora">
         <input type="hidden" name="origem" value="${escapeHtml(source)}">
         <label>Nome<input name="nome" autocomplete="name" required></label>
-        <label>Email<input type="email" name="email" autocomplete="email" required></label>
-        <label>Telefone<input name="telefone" autocomplete="tel"></label>
+        <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+        <label>Telefone<input type="tel" placeholder="(11) 00000-0000" name="telefone" autocomplete="tel"></label>
         <label>Serviço
           <select name="servico" required>
             ${renderServiceOptions()}
           </select>
         </label>
-        <label>Mensagem<textarea name="message" rows="${compact ? '4' : '5'}">Quero falar com a Hirayama Corretora.</textarea></label>
+        <label>Mensagem<textarea name="message" rows="${compact ? '4' : '5'}" placeholder="Ex.: Quero comparar planos para 25 pessoas em São Paulo."></textarea></label>
         <label class="consent-row">
           <input type="checkbox" name="consentimento" value="sim" checked>
           <span>Autorizo o contato da Hirayama Corretora pelos dados informados.</span>
@@ -894,9 +895,9 @@ function renderExitContactPopup() {
     <div class="exit-popup-dialog" role="dialog" aria-modal="true" aria-labelledby="exit-popup-title">
       <button class="exit-popup-close" type="button" data-exit-close aria-label="Fechar popup">×</button>
       <div class="exit-popup-intro">
-        <p class="eyebrow">Antes de sair</p>
-        <h2 id="exit-popup-title">Quer conversar antes de decidir?</h2>
-        <p>Selecione o serviço que faz sentido agora e a Hirayama retorna com uma orientação objetiva, sem empurrar produto antes do diagnóstico.</p>
+        <p class="eyebrow">Hirayama Corretora</p>
+        <h2 id="exit-popup-title">Vamos preparar sua cotação?</h2>
+        <p>Escolha o serviço e conte o que precisa proteger. Um consultor vai entrar em contato para avaliar as opções com você.</p>
         <ul>
           <li>Saúde, benefícios, crédito, consórcio e seguros</li>
           <li>Atendimento consultivo para pessoas e empresas</li>
@@ -6035,6 +6036,30 @@ body.modal-open {
   }
   .hero-micro { display: none; }
 }
+
+.exit-popup { backdrop-filter: blur(7px); z-index: 10000; }
+.exit-popup .exit-popup-dialog { border-radius:22px; width:min(890px,100%); grid-template-columns: 40% minmax(0,1fr); max-height:90dvh; overflow:auto; overscroll-behavior:contain }
+.exit-popup .exit-popup-intro { background: radial-gradient(circle at 100% 100%,#166783,transparent 57%),linear-gradient(145deg,#103954,#081f32);padding:44px 30px; }
+.exit-popup .exit-popup-intro .eyebrow {color:#ffbf62;margin-bottom:20px}
+.exit-popup .exit-popup-intro h2 {color:white;font-size:clamp(26px,3vw,37px);line-height:1.1;letter-spacing:-.03em}
+.exit-popup .contact-form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;max-height:none;overflow:visible;padding:46px 28px 24px}
+.exit-popup .contact-form > * {grid-column:1/-1;min-width:0;margin:0}
+.exit-popup .contact-form label:nth-of-type(1),.exit-popup .contact-form label:nth-of-type(3){grid-column:1}
+.exit-popup .contact-form label:nth-of-type(2),.exit-popup .contact-form label:nth-of-type(4){grid-column:2}
+.exit-popup .contact-form :is(input:not([type=checkbox]),select,textarea){background:#f6f9fb;border:1px solid #cbdbe4;border-radius:10px;padding:12px;width:100%;font-size:16px;min-width:0}
+.exit-popup .contact-form :is(input,select,textarea):focus-visible{outline:2px solid #137392;outline-offset:2px}
+.exit-popup .form-status:empty {display:none}
+.exit-popup .contact-form .btn {width:100%;justify-content:center;border-radius:12px}
+@media(max-width:760px){
+.exit-popup .exit-popup-dialog {display:block;max-height:91dvh}
+.exit-popup .exit-popup-intro {padding:22px 48px 16px 19px}
+.exit-popup .exit-popup-intro :is(ul,p:not(.eyebrow)){display:none}
+.exit-popup .exit-popup-intro .eyebrow {margin-bottom:6px}
+.exit-popup .exit-popup-intro h2 {margin:0;font-size:24px}
+.exit-popup .contact-form {display:flex;flex-direction:column;gap:11px;padding:17px}
+.exit-popup .contact-form label {width:100%;margin:0}
+.exit-popup .contact-form textarea{min-height:72px;height:82px}
+}
 `;
 
 const clientJs = `
@@ -6331,17 +6356,21 @@ document.querySelectorAll('[data-contact-form]').forEach((form) => {
   });
 });
 
+let previousFocus;
 const exitPopup = document.querySelector('[data-exit-popup]');
 
 function closeExitPopup() {
   if (!exitPopup) return;
+  if (!exitPopup.classList.contains('open')) return;
   exitPopup.classList.remove('open');
   exitPopup.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('modal-open');
+  previousFocus?.focus({preventScroll:true});
 }
 
 function openExitPopup(source) {
   if (!exitPopup || exitPopup.classList.contains('open')) return;
+  previousFocus = document.activeElement;
   const sourceField = exitPopup.querySelector('input[name="origem"]');
   if (sourceField && source) sourceField.value = source;
   exitPopup.classList.add('open');
@@ -6407,6 +6436,23 @@ function useExitIntent({ onExitIntent, delayMs = 5000, storageKey = EXIT_INTENT_
 }
 
 if (exitPopup) {
+  document.querySelectorAll('a[href="/cote-agora/"],a[href="/cote-agora"]').forEach(link => {
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click', event => {
+      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openExitPopup('popup_cotacao');
+    });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Tab' || !exitPopup.classList.contains('open')) return;
+    const controls = [...exitPopup.querySelectorAll('button,input,select,textarea,a[href]')].filter(el => !el.disabled && el.getClientRects().length);
+    const first=controls[0], last=controls.at(-1);
+    if (!exitPopup.contains(document.activeElement) || document.activeElement === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first)?.focus();
+    }
+  });
   exitPopup.querySelectorAll('[data-exit-close]').forEach((button) => {
     button.addEventListener('click', closeExitPopup);
   });
@@ -6511,3 +6557,5 @@ if (filterButtons.length) {
 `;
 
 await main();
+
+applySearch(outDir);

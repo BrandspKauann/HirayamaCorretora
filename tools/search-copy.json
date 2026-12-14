@@ -1,0 +1,315 @@
+{
+  "/": {
+    "title": "Seguros e planos de saúde empresariais | Hirayama",
+    "description": "Compare planos de saúde, seguros de vida e benefícios para sua equipe. Conte à Hirayama o que precisa mudar e solicite uma cotação para sua empresa.",
+    "heading": "Seguros e saúde para <em>sua empresa</em>"
+  },
+  "/plano-de-saúde/": {
+    "title": "Plano de saúde empresarial | Compare redes e peça cotação",
+    "description": "Quais hospitais sua equipe precisa manter? Informe as cidades e o perfil dos participantes para comparar redes e pedir uma cotação de plano de saúde.",
+    "heading": "Plano de saúde para sua equipe"
+  },
+  "/seguro-automóvel/": {
+    "title": "Seguro auto | Compare franquias e solicite uma cotação",
+    "description": "Conte como usa o veículo. Compare franquia, assistência e proteção para terceiros com a Hirayama antes de contratar ou renovar.",
+    "heading": "Cotação de seguro auto"
+  },
+  "/seguro-de-vida/": {
+    "title": "Seguro de vida individual e em grupo | Hirayama",
+    "description": "Compare as necessidades da sua família ou equipe. Converse sobre capital segurado, beneficiários e condições antes de pedir uma proposta.",
+    "heading": "Seguro de vida para famílias e empresas"
+  },
+  "/cote-agora/": {
+    "title": "Cotação de seguros e benefícios | Fale com a Hirayama",
+    "description": "Escolha o serviço e informe o que precisa comparar. Para uma renovação, inclua a data de vencimento e o que quer manter no contrato.",
+    "heading": "O que você precisa cotar?"
+  },
+  "/downloads/": {
+    "title": "Materiais de seguros para baixar | Hirayama",
+    "description": "Encontre os materiais disponíveis para consulta e leve suas dúvidas sobre seguros à equipe da Hirayama."
+  },
+  "/blog/": {
+    "title": "Seguros e benefícios | Guias para empresas e famílias",
+    "description": "Pesquise por assunto e compare decisões sobre plano de saúde, proteção de renda, seguros e benefícios para colaboradores."
+  },
+  "/videos/": {
+    "title": "Vídeos sobre seguros e benefícios | Hirayama",
+    "description": "Assista às conversas sobre seguros e leve suas dúvidas para uma análise com um consultor."
+  },
+  "/cota-auto/": {
+    "title": "Cotação de seguro de automóvel | Hirayama",
+    "description": "Comece sua cotação com os dados do veículo e do condutor. Avalie também as opções de assistência e franquia."
+  },
+  "/pacotes/": {
+    "title": "Pacotes de seguros | Como combinar proteções",
+    "description": "Converse com a Hirayama sobre as proteções que já possui e veja quais propostas atendem às suas prioridades."
+  },
+  "/post/plano-saude-empresarial-equipes-varias-cidades/": {
+    "title": "Plano empresarial em várias cidades: como avaliar a rede",
+    "description": "Mapeie onde os colaboradores trabalham e moram. Confira hospitais e abrangência em cada região antes de fechar o plano."
+  },
+  "/post/seguro-residencial-ferias-casa-vazia/": {
+    "title": "Seguro residencial nas férias: o que conferir antes de sair",
+    "description": "Vai deixar a casa vazia? Localize os contatos de assistência e confira as condições da apólice antes da viagem."
+  },
+  "/post/granizo-seguro-auto-cobertura-franquia/": {
+    "title": "Granizo no seguro auto: como conferir a cobertura",
+    "description": "Veja onde procurar as regras para danos por granizo e o que comparar na franquia antes de escolher uma proposta."
+  },
+  "/post/plano-descredenciou-hospital-o-que-conferir/": {
+    "title": "Hospital saiu do plano de saúde? Como revisar a rede",
+    "description": "Confira as alternativas de atendimento na sua região e quais perguntas levar à operadora antes de mudar de plano."
+  },
+  "/post/mamografia-digital-plano-saude-cobertura-outubro-2026/": {
+    "title": "Mamografia pelo plano: onde conferir as condições",
+    "description": "Entenda o contexto da mudança abordada no artigo e quais pontos confirmar com a operadora ao solicitar o exame."
+  },
+  "/post/consorcio-para-investimento-planejamento-patrimonial/": {
+    "title": "Consórcio como investimento? Avalie prazo e liquidez",
+    "description": "Compare a data em que pretende usar o bem com as condições da carta e a disponibilidade de recursos para o lance."
+  },
+  "/post/saude-internacional-seguro-viagem-cartao-cobertura-medica/": {
+    "title": "Seguro viagem, cartão ou saúde internacional?",
+    "description": "A duração da viagem e o tipo de atendimento esperado ajudam a separar assistência em viagem de proteção médica contínua."
+  },
+  "/post/responsabilidade-civil-profissional-quando-protecao/": {
+    "title": "Seguro RC profissional: quais riscos levar à cotação?",
+    "description": "Reveja contratos, tipo de serviço e exposição a reclamações de clientes para orientar uma conversa sobre responsabilidade civil."
+  },
+  "/post/previdencia-privada-o-que-revisar-antes-portar/": {
+    "title": "Portabilidade de previdência: o que revisar no plano",
+    "description": "Antes de transferir recursos, compare objetivos, custos e condições dos planos com um especialista."
+  },
+  "/post/seguro-de-vida-proteger-renda-familia-sem-impulso/": {
+    "title": "Seguro de vida: como avaliar a renda que a família precisa",
+    "description": "Organize despesas recorrentes, dependentes e compromissos futuros para discutir o valor de proteção em uma proposta."
+  },
+  "/post/consorcio-ou-financiamento-como-comparar/": {
+    "title": "Consórcio ou financiamento para comprar um bem?",
+    "description": "Compare o prazo para receber o bem, as despesas previstas e a necessidade de manter dinheiro disponível."
+  },
+  "/post/estrategia-lance-consorcio-o-que-precisa-estar-claro/": {
+    "title": "Lance em consórcio: como planejar o valor da oferta",
+    "description": "Examine as regras do grupo e o efeito da oferta no orçamento antes de definir o valor do lance."
+  },
+  "/post/consorcio-imobiliario-escolher-grupo-com-criterio/": {
+    "title": "Consórcio de imóveis: o que perguntar sobre o grupo",
+    "description": "Prazo, reajustes e regras de contemplação ajudam a comparar cartas para a compra de um imóvel."
+  },
+  "/post/consorcio-automovel-planejamento-ou-urgencia/": {
+    "title": "Consórcio de carro: quando o prazo pesa na escolha",
+    "description": "Quanto tempo você pode esperar pelo veículo? Use a data de compra e o orçamento para avaliar a proposta."
+  },
+  "/post/cliente-grande-pede-prazo-maior-avaliar-risco/": {
+    "title": "Cliente pediu prazo maior? Como revisar o crédito B2B",
+    "description": "Compare o próximo pedido com as faturas em aberto antes de negociar um novo prazo de pagamento."
+  },
+  "/post/politica-credito-comercial-financeiro-decidir-juntos/": {
+    "title": "Política de crédito B2B: quem aprova uma exceção?",
+    "description": "Alinhe os critérios do comercial e do financeiro para decidir quando rever limites e prazos de uma venda."
+  },
+  "/post/concentracao-clientes-risco-antes-inadimplencia/": {
+    "title": "Receita concentrada em poucos clientes: como medir o risco",
+    "description": "Veja quanto do caixa depende dos principais compradores e quais vencimentos exigem atenção."
+  },
+  "/post/seguro-credito-venda-a-prazo-pressiona-caixa/": {
+    "title": "Seguro de crédito e fluxo de caixa nas vendas a prazo",
+    "description": "Identifique as vendas que mais expõem o caixa a atrasos e organize os dados para conversar com a corretora."
+  },
+  "/post/como-comunicar-beneficios-sem-sobrecarregar-rh/": {
+    "title": "Comunicação de benefícios: como reduzir dúvidas no RH",
+    "description": "Defina quem responde a cada solicitação e onde a equipe pode consultar regras, prazos e canais de suporte."
+  },
+  "/post/beneficios-flexiveis-quando-fazem-sentido/": {
+    "title": "Benefícios flexíveis: como avaliar a adesão da equipe",
+    "description": "Compare perfis de uso e a capacidade do RH de explicar as regras antes de mudar o pacote."
+  },
+  "/post/va-vr-o-que-avaliar-alem-bandeira-cartao/": {
+    "title": "Como comparar cartões de VA e VR para a equipe",
+    "description": "Teste a aceitação perto das unidades e avalie como cada operadora atende o RH quando surgem problemas."
+  },
+  "/post/beneficios-corporativos-reduzir-ruido-rh-financeiro/": {
+    "title": "Benefícios corporativos: como alinhar RH e financeiro",
+    "description": "Cruze as dúvidas da equipe com o custo da operação para escolher o que revisar primeiro."
+  },
+  "/post/portabilidade-plano-saude-quando-analisar/": {
+    "title": "Portabilidade do plano de saúde: o que verificar na troca",
+    "description": "Organize as informações do contrato atual e confirme os requisitos aplicáveis antes de decidir pela troca."
+  },
+  "/post/rede-credenciada-ou-reembolso-como-escolher/": {
+    "title": "Rede credenciada ou reembolso no plano de saúde?",
+    "description": "Compare os médicos que você utiliza com a rede disponível e os limites de reembolso da proposta."
+  },
+  "/post/reajuste-plano-saude-empresarial-como-preparar/": {
+    "title": "Renovação do plano empresarial: como avaliar o reajuste",
+    "description": "Reúna histórico de utilização, custos e necessidades da equipe para preparar a conversa com a operadora."
+  },
+  "/post/sinistralidade-plano-saude-rh-financeiro/": {
+    "title": "Sinistralidade do plano: quais números levar à reunião?",
+    "description": "Entenda como RH e financeiro podem interpretar o uso do plano e preparar perguntas para a próxima renovação."
+  },
+  "/post/plano-saude-empresarial-preco-nao-basta/": {
+    "title": "Cotação de plano de saúde empresarial: além do preço",
+    "description": "Compare hospitais, abrangência e condições de atendimento na rotina da equipe antes de aprovar o contrato."
+  },
+  "/post/seguro-auto-para-familias-protecao-rotina/": {
+    "title": "Seguro auto familiar: como informar o uso do carro",
+    "description": "Revise quem dirige, onde o carro circula e de quais serviços a família depende no dia a dia."
+  },
+  "/post/sinistro-automovel-o-que-fazer-primeiras-horas/": {
+    "title": "Sinistro de carro: como organizar o aviso à seguradora",
+    "description": "Saiba quais informações reunir e onde buscar orientação para comunicar a ocorrência e acompanhar o atendimento."
+  },
+  "/post/carro-reserva-guincho-assistencia-seguro-auto/": {
+    "title": "Guincho e carro reserva: como comparar o seguro auto",
+    "description": "Confira distâncias, dias de uso e condições de assistência nas propostas para o seu veículo."
+  },
+  "/post/renovacao-seguro-auto-pontos-para-revisar/": {
+    "title": "Renovar o seguro auto? Quatro pontos para comparar",
+    "description": "Retome o perfil de uso do veículo e as condições da apólice antes de aceitar a nova parcela."
+  },
+  "/post/seguro-auto-uso-profissional-o-que-muda/": {
+    "title": "Seguro auto para trabalho: como descrever sua rotina",
+    "description": "Entenda por que o uso profissional merece atenção ao preencher a cotação e revisar o contrato."
+  },
+  "/post/cobertura-terceiros-seguro-auto-quanto-contratar/": {
+    "title": "Seguro auto para terceiros: como escolher os limites",
+    "description": "Avalie o tipo de trajeto e as condições propostas para discutir a proteção contra danos a terceiros."
+  },
+  "/post/franquia-seguro-auto-como-comparar/": {
+    "title": "Franquia do seguro auto: como comparar duas propostas",
+    "description": "Coloque lado a lado o prêmio e a participação em caso de sinistro para entender a diferença de preço."
+  },
+  "/post/como-escolher-seguro-auto-sem-lacunas-no-sinistro/": {
+    "title": "Primeiro seguro auto: o que conferir na proposta",
+    "description": "Identifique lacunas de atendimento ao comparar assistência, franquia e proteção para terceiros."
+  },
+  "/post/o-barato-que-pode-sair-caro-risco-vantagens-financeiras-planos-saude/": {
+    "title": "Descontos em planos de saúde: o que exigir por escrito",
+    "description": "Examine as condições da oferta e os custos recorrentes antes de decidir por uma vantagem inicial."
+  },
+  "/post/saúde-mental-no-trabalho-nova-obrigação-legal-para-empresas-a-partir-de-maio-de-2025/": {
+    "title": "Saúde mental no trabalho: perguntas para a gestão",
+    "description": "Releia o debate de 2025 sobre riscos no trabalho e confira as regras vigentes antes de rever os processos internos."
+  },
+  "/post/saúde-mental-na-era-digital-como-proteger-a-sua-qualidade-de-vida/": {
+    "title": "Saúde mental e rotina digital: como rever hábitos",
+    "description": "Observe o espaço das telas no trabalho e no descanso ao rever sua rotina digital."
+  },
+  "/post/qual-o-melhor-plano-de-saúde/": {
+    "title": "Qual plano de saúde atende à sua rotina?",
+    "description": "Comece pelos hospitais e médicos que quer manter. Compare a rede local e as condições de uso antes de cotar."
+  },
+  "/post/seguro-saúde-internacional-a-bola-da-vez-no-mercado-de-saúde/": {
+    "title": "Seguro saúde internacional: para quem vale comparar?",
+    "description": "Veja quais perfis costumam avaliar opções de atendimento em mais de um país e quais perguntas fazer."
+  },
+  "/post/regulacao-cartoes-desconto-ans-o-que-muda-e-por-que-importa/": {
+    "title": "Cartão de desconto em saúde e ANS: entenda o debate",
+    "description": "Conheça as diferenças entre descontos em serviços e um plano de saúde antes de avaliar a oferta."
+  },
+  "/post/quando-um-grande-cliente-pede-para-parar-entregas/": {
+    "title": "Grande cliente suspendeu entregas: e os pedidos em aberto?",
+    "description": "Revise a exposição da empresa ao comprador e o que comercial e financeiro devem conferir em conjunto."
+  },
+  "/post/seguro-de-credito/": {
+    "title": "Seguro de crédito para empresas: entenda a operação",
+    "description": "Conheça o papel dos limites por comprador e as condições que precisam ser avaliadas em uma proposta."
+  },
+  "/post/cashback-cartoes-beneficios-vr-alelo-caju/": {
+    "title": "Cashback em benefícios: perguntas para o RH",
+    "description": "Veja o que verificar na proposta do fornecedor e quando pedir uma análise das regras aplicáveis."
+  },
+  "/post/guia-educativo-reborn/": {
+    "title": "Bebê reborn no trabalho: acolhimento e limites do RH",
+    "description": "Um olhar sobre comunicação respeitosa e privacidade ao lidar com situações pessoais na empresa."
+  },
+  "/post/plano-pontual-rodobens-financiamento-consorcio/": {
+    "title": "Plano Pontual Rodobens: como analisar a proposta",
+    "description": "Conheça a modalidade apresentada no artigo e consulte as condições atuais antes de considerar a contratação."
+  },
+  "/post/carta-de-permanência-de-plano-de-saúde-o-que-é-e-para-que-serve/": {
+    "title": "Carta de permanência: quando solicitar ao plano de saúde",
+    "description": "Veja para que serve o documento e em quais situações vale pedir os dados do contrato à operadora."
+  },
+  "/post/seguro-saude-internacional-estando-fora-do-brasil/": {
+    "title": "Moro fora do Brasil: posso cotar seguro saúde?",
+    "description": "Entenda por que informar país de residência, destino e data da mudança ao consultar uma seguradora."
+  },
+  "/post/reforma-tributaria-vale-refeicao-alimentacao/": {
+    "title": "Reforma tributária e VR: o que o RH deve acompanhar",
+    "description": "Confira os pontos da discussão sobre vale-refeição que merecem análise conjunta do RH e da área fiscal."
+  },
+  "/post/seguro-cartao-credito-vs-seguro-saude-internacional/": {
+    "title": "Seguro do cartão ou saúde internacional em viagem?",
+    "description": "Compare duração, limites de atendimento e condições de uso antes de contar com o benefício do cartão."
+  },
+  "/post/crise-unimed-ferj-como-agir/": {
+    "title": "Unimed Ferj: histórico da crise e dúvidas dos usuários",
+    "description": "Relembre o episódio no Rio de Janeiro e confirme a situação atual do atendimento diretamente nos canais oficiais."
+  },
+  "/post/fraude-inss-alerta-rh-protecao-colaboradores/": {
+    "title": "Descontos no INSS: como o RH pode orientar a equipe",
+    "description": "Veja como direcionar dúvidas dos colaboradores para canais oficiais e evitar a exposição de dados pessoais."
+  },
+  "/post/analise-de-dados-plano-de-saude-empresas-100-vidas/": {
+    "title": "Dados do plano empresarial: como preparar a renovação",
+    "description": "Organize indicadores de uso e despesas para discutir alternativas de gestão com o financeiro."
+  },
+  "/post/consórcio-principais-dúvidas-e-como-funciona/": {
+    "title": "Consórcio: dúvidas sobre parcelas, lance e contemplação",
+    "description": "Entenda a dinâmica do grupo e quais condições precisam estar claras antes de escolher uma carta."
+  },
+  "/post/como-economizar-no-seguro-auto/": {
+    "title": "Preço do seguro auto: o que revisar para economizar",
+    "description": "Compare as condições de uso do veículo e o custo das coberturas antes de reduzir a proteção."
+  },
+  "/post/guia-da-portabilidade-de-planos-de-previdência-privada/": {
+    "title": "Como comparar planos de previdência na portabilidade",
+    "description": "Identifique regras de transferência e custos a discutir com a instituição de origem e a de destino."
+  },
+  "/post/vale-alimentação-para-indústrias-químicas-o-que-muda-com-a-nova-regulamentação/": {
+    "title": "Vale-alimentação na indústria química: revisão pelo RH",
+    "description": "Conheça as questões setoriais discutidas no artigo e valide a regra aplicável à empresa."
+  },
+  "/post/rede-d-or-descredencia-amil-em-hospitais-no-rio-entenda-o-impacto-para-os-beneficiários/": {
+    "title": "Rede D’Or e Amil no Rio: como confirmar o atendimento",
+    "description": "Entenda a mudança relatada e confirme a rede do seu produto antes de marcar consultas ou procedimentos."
+  },
+  "/post/relatório-de-sinistralidade-o-que-é-e-por-que-é-importante-para-o-seu-negócio/": {
+    "title": "Relatório de sinistralidade: como ler os dados da empresa",
+    "description": "Confira o período analisado e a relação entre despesas e receitas do plano para conduzir a reunião com a operadora."
+  },
+  "/post/como-abrir-uma-reclamação-na-ans/": {
+    "title": "Como registrar uma reclamação na ANS | Canais e telefone",
+    "description": "Localize os canais oficiais da ANS e organize protocolos e informações da operadora para encaminhar sua reclamação."
+  },
+  "/post/a-importância-da-saúde-mental-na-maternidade/": {
+    "title": "Maternidade e saúde mental: o papel da rede de apoio",
+    "description": "Conheça as questões de bem-estar e apoio familiar que o artigo aborda durante a maternidade."
+  },
+  "/post/tendencias-saude-2025/": {
+    "title": "Saúde em 2025: seis tendências em retrospectiva",
+    "description": "Retome os seis temas destacados em 2025 e suas implicações para empresas e usuários de planos de saúde."
+  },
+  "/post/whatsapp-business-para-rh-comunicacao-eficiente/": {
+    "title": "WhatsApp Business no RH: como organizar o atendimento",
+    "description": "Separe dúvidas sobre benefícios por assunto e organize respostas para as solicitações mais frequentes."
+  },
+  "/post/atualização-da-nr-1-o-que-sua-empresa-precisa-saber-para-se-adequar/": {
+    "title": "NR-1 e gestão de riscos: pontos para revisar na empresa",
+    "description": "Conheça os temas da atualização abordada e leve as dúvidas de aplicação à equipe de saúde e segurança do trabalho."
+  },
+  "/post/cartão-de-premiação-para-funcionários-benefícios-e-aspectos-legais/": {
+    "title": "Cartão de premiação: o que avaliar antes de implantar",
+    "description": "Revise objetivos, critérios de distribuição e dúvidas jurídicas antes de comunicar a iniciativa à equipe."
+  },
+  "/post/a-blindagem-do-profissional-moderno-por-que-o-seguro-de-responsabilidade-civil-é-mais-do-que-proteç/": {
+    "title": "RC profissional: o que comparar ao contratar o seguro",
+    "description": "Confira atividades declaradas, limites e condições de atendimento para avaliar uma proposta de responsabilidade civil."
+  },
+  "/post/como-os-planos-de-saúde-identificam-a-omissão-de-doenças-preexistentes/": {
+    "title": "Declaração de saúde: como informar doença preexistente",
+    "description": "Veja quais informações reunir e como esclarecer dúvidas no preenchimento da declaração antes de contratar o plano."
+  }
+}
