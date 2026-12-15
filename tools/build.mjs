@@ -2418,7 +2418,7 @@ h3 { margin: 0 0 10px; font-size: 20px; }
   display: grid;
   grid-template-columns: 52% 48%;
   align-items: center;
-  min-height: clamp(488px, 42vw, 825px);
+  min-height: clamp(524px, 45vw, 884px);
 }
 .home-hero::before,
 .home-hero::after {
@@ -2463,7 +2463,7 @@ h3 { margin: 0 0 10px; font-size: 20px; }
   position: relative;
   z-index: 1;
   min-width: 0;
-  padding: 40px 0 76px;
+  padding: 54px 0 90px;
   margin-left: max(9.615%, (100% - 844px));
 }
 .home-hero .eyebrow {
@@ -2698,11 +2698,11 @@ h3 { margin: 0 0 10px; font-size: 20px; }
   .new-home .site-header { padding: 14px 5%; min-height: 72px; }
   .new-home .brand img { width: 192px; }
   .home-hero { display: block; min-height: 0; }
-  .home-hero-copy { padding: 26px 0 0; margin: auto; width: min(90%, 640px); }
+  .home-hero-copy { padding: 36px 0 0; margin: auto; width: min(90%, 640px); }
   .home-hero h1 { font-size: 39px; }
   .hero-intro { max-width: 100%; }
   .hero-benefits { margin-top: 27px; }
-  .hero-gallery { width: min(100%, 660px); margin: 20px auto 0; aspect-ratio: 1.25; }
+  .hero-gallery { width: min(100%, 660px); margin: 20px auto 0; aspect-ratio: 1.20; }
   .hero-scene img { mask-image: linear-gradient(90deg, transparent, black 13%, black 87%, transparent); }
   .hero-diagnostic { bottom: 15%; }
   .home-hero::before { top: 47%; width: 138%; left: 12%; }
@@ -2712,7 +2712,7 @@ h3 { margin: 0 0 10px; font-size: 20px; }
 }
 @media (max-width: 660px) {
   .home-hero h1 { font-size: 31px; }
-  .home-hero-copy { padding-top: 14px; }
+  .home-hero-copy { padding-top: 24px; }
   .home-hero h1 br { display: none; }
   .home-hero .eyebrow { gap: 8px; font-size: 11px; margin-bottom: 14px; }
   .home-hero .eyebrow::before { width: 26px; }
@@ -2723,7 +2723,7 @@ h3 { margin: 0 0 10px; font-size: 20px; }
   .hero-benefits li { flex-direction: column; align-items: flex-start; font-size: 12px; }
   .hero-benefits li + li { padding-left: 6%; margin-left: 0; }
   .home-hero::before { top: 58%; }
-  .hero-gallery { aspect-ratio: 1.14; }
+  .hero-gallery { aspect-ratio: 1.06; }
   .hero-scene img { object-position: center top; mask-image: linear-gradient(black 75%, transparent 96%); }
   .hero-diagnostic { width: min(82%, 310px); right: 50%; bottom: max(52px, 16%); transform: translateX(50%); }
   .hero-count, .hero-topics { display: none; }
