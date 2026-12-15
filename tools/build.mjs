@@ -860,49 +860,67 @@ function renderCtas(links, compact = false) {
   }).join('')}</div>`;
 }
 
-function renderServiceOptions(defaultValue = 'diagnostico') {
-  return contactServiceOptions.map(([value, label]) => {
-    const selected = value === defaultValue ? ' selected' : '';
-    return `<option value="${escapeHtml(value)}"${selected}>${escapeHtml(label)}</option>`;
-  }).join('');
+function renderServiceOptions() {
+  const options = contactServiceOptions.map(([value, label]) =>
+    `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`
+  );
+  return '<option value="" selected disabled>Selecione</option>' + options.join('');
+}
+
+function contactIcon(name) {
+  const paths = {
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/>',
+    phone: '<path d="M4 3h4l2 5-3 2a17 17 0 0 0 7 7l2-3 5 2v4a2 2 0 0 1-2 2C10 21 3 14 2 5a2 2 0 0 1 2-2Z"/>',
+    email: '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>',
+    service: '<rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v3M2 12q10 4 20 0M12 12v3"/>',
+  };
+  return `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">${paths[name]}</svg>`;
 }
 
 function renderContactForm({ source = 'site', compact = false } = {}) {
-  const formId = source === 'popup_saida' ? 'popup_hirayama' : 'contato_hirayama';
-  return `<form class="contact-form${compact ? ' contact-form-compact' : ''}" action="${escapeHtml(hubLeadEndpoint + '?formId=' + formId)}" method="POST" data-contact-form>
-        <input type="hidden" name="site_id" value="hirayama_corretora">
-        <input type="hidden" name="origem" value="${escapeHtml(source)}">
-        <label>Nome<input name="nome" autocomplete="name" required></label>
-        <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
-        <label>Telefone<input type="tel" placeholder="(11) 00000-0000" name="telefone" autocomplete="tel"></label>
-        <label>Serviço
-          <select name="servico" required>
-            ${renderServiceOptions()}
-          </select>
-        </label>
-        <label>Mensagem<textarea name="message" rows="${compact ? '4' : '5'}" placeholder="Ex.: Quero comparar planos para 25 pessoas em São Paulo."></textarea></label>
-        <label class="consent-row">
-          <input type="checkbox" name="consentimento" value="sim" checked>
-          <span>Autorizo o contato da Hirayama Corretora pelos dados informados.</span>
-        </label>
-        <p class="form-status" data-form-status aria-live="polite"></p>
-        <button class="btn" type="submit">Enviar solicitação</button>
-      </form>`;
+  const formId = compact ? 'popup_hirayama' : 'contato_hirayama';
+  return `<form class="contact-form quote-form" action="${escapeHtml(hubLeadEndpoint + '?formId=' + formId)}" method="POST" data-contact-form>
+    <input type="hidden" name="site_id" value="hirayama_corretora">
+    <input type="hidden" name="origem" value="${escapeHtml(source)}">
+    <label>Nome completo
+      <span class="quote-field">${contactIcon('user')}<input name="nome" placeholder="Seu nome" autocomplete="name" required></span>
+    </label>
+    <label class="quote-email">E-mail
+      <span class="quote-field">${contactIcon('email')}<input type="email" name="email" placeholder="voce@exemplo.com" autocomplete="email" required></span>
+    </label>
+    <label class="quote-phone"><span>Telefone <small>Opcional</small></span>
+      <span class="quote-field">${contactIcon('phone')}<input type="tel" name="telefone" placeholder="(11) 99999-9999" autocomplete="tel"></span>
+    </label>
+    <label>Serviço
+      <span class="quote-field quote-select">${contactIcon('service')}<select name="servico" required>${renderServiceOptions()}</select></span>
+    </label>
+    <label><span>Mensagem <small>Opcional</small></span>
+      <textarea name="message" rows="3" placeholder="Como podemos ajudar?"></textarea>
+    </label>
+    <label class="consent-row">
+      <input type="checkbox" name="consentimento" value="sim" checked>
+      <span>Autorizo a Hirayama a entrar em contato pelos dados informados.</span>
+    </label>
+    <p class="form-status" data-form-status aria-live="polite"></p>
+    <button class="btn" type="submit">Enviar solicitação</button>
+  </form>`;
 }
 
 function renderExitContactPopup() {
   return `<div class="exit-popup" data-exit-popup aria-hidden="true">
     <div class="exit-popup-dialog" role="dialog" aria-modal="true" aria-labelledby="exit-popup-title">
-      <button class="exit-popup-close" type="button" data-exit-close aria-label="Fechar popup">×</button>
+      <button class="exit-popup-close" type="button" data-exit-close aria-label="Fechar formulário">×</button>
       <div class="exit-popup-intro">
-        <p class="eyebrow">Hirayama Corretora</p>
-        <h2 id="exit-popup-title">Vamos preparar sua cotação?</h2>
-        <p>Escolha o serviço e conte o que precisa proteger. Um consultor vai entrar em contato para avaliar as opções com você.</p>
-        <ul>
-          <li>Saúde, benefícios, crédito, consórcio e seguros</li>
-          <li>Atendimento consultivo para pessoas e empresas</li>
-          <li>Retorno pelo canal informado no formulário</li>
-        </ul>
+        <p class="quote-brand">Hirayama Corretora</p>
+        <h2 id="exit-popup-title">Vamos preparar <em>sua cotação?</em></h2>
+        <p class="quote-caption">Conte o que você precisa. Nossa equipe vai entrar em contato para comparar as opções com você.</p>
+        <div class="quote-advisor">
+          <img src="${escapeHtml(ewertonPhoto)}" width="56" height="56" alt="" loading="lazy">
+          <div><strong>Ewerton Hirayama</strong><span>Consultor de seguros e benefícios</span></div>
+        </div>
+        <svg class="quote-wave" viewBox="0 0 400 185" preserveAspectRatio="none" aria-hidden="true">
+          ${Array.from({ length: 17 }, (_,i) => `<path d="M-20 ${10+i*9} C100 ${218-i*7},255 ${-82+i*15},430 ${112-i*5}" />`).join('')}
+        </svg>
       </div>
       ${renderContactForm({ source: 'popup_saida', compact: true })}
     </div>
@@ -5119,59 +5137,6 @@ select {
   line-height: 1;
   cursor: pointer;
 }
-.exit-popup-intro {
-  padding: clamp(28px, 4vw, 42px);
-  background:
-    linear-gradient(145deg, rgba(23, 71, 98, .96), rgba(10, 36, 55, .98)),
-    linear-gradient(90deg, rgba(244, 155, 32, .18), transparent);
-  color: white;
-}
-.exit-popup-intro h2 {
-  margin-bottom: 14px;
-  font-size: clamp(28px, 4vw, 42px);
-}
-.exit-popup-intro p {
-  margin: 0;
-  color: rgba(255,255,255,.86);
-}
-.exit-popup-intro ul {
-  display: grid;
-  gap: 10px;
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.exit-popup-intro li {
-  padding-left: 18px;
-  position: relative;
-  color: rgba(255,255,255,.9);
-  font-size: 14px;
-  font-weight: 700;
-}
-.exit-popup-intro li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: .72em;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--orange);
-}
-.exit-popup .contact-form {
-  max-height: min(92vh, 820px);
-  overflow-y: auto;
-  border: 0;
-  border-radius: 0;
-  background: white;
-  padding: clamp(28px, 4vw, 42px);
-}
-.exit-popup .contact-form label {
-  margin-bottom: 12px;
-}
-.exit-popup .contact-form textarea {
-  min-height: 96px;
-}
 body.modal-open {
   overflow: hidden;
 }
@@ -5535,20 +5500,7 @@ body.modal-open {
     grid-template-columns: 1fr;
     overflow-y: auto;
   }
-  .exit-popup-intro {
-    padding: 26px 24px 22px;
-  }
-  .exit-popup-intro h2 {
-    max-width: 520px;
-  }
-  .exit-popup-intro ul {
-    grid-template-columns: 1fr;
-    margin-top: 18px;
-  }
-  .exit-popup .contact-form {
-    max-height: none;
-    padding: 24px;
-  }
+
 }
 @media (max-width: 560px) {
   body {
@@ -6037,29 +5989,79 @@ body.modal-open {
   .hero-micro { display: none; }
 }
 
-.exit-popup { backdrop-filter: blur(7px); z-index: 10000; }
-.exit-popup .exit-popup-dialog { border-radius:22px; width:min(890px,100%); grid-template-columns: 40% minmax(0,1fr); max-height:90dvh; overflow:auto; overscroll-behavior:contain }
-.exit-popup .exit-popup-intro { background: radial-gradient(circle at 100% 100%,#166783,transparent 57%),linear-gradient(145deg,#103954,#081f32);padding:44px 30px; }
-.exit-popup .exit-popup-intro .eyebrow {color:#ffbf62;margin-bottom:20px}
-.exit-popup .exit-popup-intro h2 {color:white;font-size:clamp(26px,3vw,37px);line-height:1.1;letter-spacing:-.03em}
-.exit-popup .contact-form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;max-height:none;overflow:visible;padding:46px 28px 24px}
-.exit-popup .contact-form > * {grid-column:1/-1;min-width:0;margin:0}
-.exit-popup .contact-form label:nth-of-type(1),.exit-popup .contact-form label:nth-of-type(3){grid-column:1}
-.exit-popup .contact-form label:nth-of-type(2),.exit-popup .contact-form label:nth-of-type(4){grid-column:2}
-.exit-popup .contact-form :is(input:not([type=checkbox]),select,textarea){background:#f6f9fb;border:1px solid #cbdbe4;border-radius:10px;padding:12px;width:100%;font-size:16px;min-width:0}
-.exit-popup .contact-form :is(input,select,textarea):focus-visible{outline:2px solid #137392;outline-offset:2px}
-.exit-popup .form-status:empty {display:none}
-.exit-popup .contact-form .btn {width:100%;justify-content:center;border-radius:12px}
-@media(max-width:760px){
-.exit-popup .exit-popup-dialog {display:block;max-height:91dvh}
-.exit-popup .exit-popup-intro {padding:22px 48px 16px 19px}
-.exit-popup .exit-popup-intro :is(ul,p:not(.eyebrow)){display:none}
-.exit-popup .exit-popup-intro .eyebrow {margin-bottom:6px}
-.exit-popup .exit-popup-intro h2 {margin:0;font-size:24px}
-.exit-popup .contact-form {display:flex;flex-direction:column;gap:11px;padding:17px}
-.exit-popup .contact-form label {width:100%;margin:0}
-.exit-popup .contact-form textarea{min-height:72px;height:82px}
+.exit-popup { z-index:10000; background:rgba(3,21,36,.64); backdrop-filter:blur(8px); }
+.exit-popup .exit-popup-dialog {
+  width:min(932px,100%); border-radius:24px; max-height:92dvh;
+  grid-template-columns:39% minmax(0,1fr); overflow:auto; overscroll-behavior:contain;
+  box-shadow:0 28px 90px #02152766;
 }
+.exit-popup .exit-popup-close { top:14px;right:16px;width:34px;height:34px;display:grid;place-items:center;background:#f1f5f8;border:none;color:#25445a;font:24px/1 Arial; }
+.exit-popup-close:hover { background:#e2ebf1; }
+.exit-popup .exit-popup-intro {
+  isolation:isolate; position:relative; overflow:hidden; padding:46px 34px 120px;
+  background:radial-gradient(ellipse at 90% 105%,#06627b,transparent 60%),linear-gradient(140deg,#153e59,#072239 75%); color:white;
+}
+.quote-brand {font-size:11px;letter-spacing:.15em;text-transform:uppercase;display:flex;align-items:center;gap:10px;font-weight:750;margin:0;}
+.quote-brand:before {content:"";height:2px;width:26px;background:#ffb34b;}
+.exit-popup .exit-popup-intro h2 {color:white;line-height:1.1;font-size:clamp(30px,3.15vw,41px);letter-spacing:-.04em;margin:38px 0 16px;}
+.exit-popup-intro h2 em {display:block;font:italic 1.13em/1.1 Georgia,serif;color:#ffc06a;letter-spacing:-.04em;}
+.quote-caption {font-size:16px;line-height:1.6;margin:0;color:#d9e7ef;}
+.quote-advisor {display:flex;gap:14px;align-items:center;margin-top:30px;border-top:1px solid #ffffff30;padding-top:24px;}
+.quote-advisor img {border-radius:50%;object-fit:cover;object-position:center 25%;border:2px solid #ffffffbb;flex:none;}
+.quote-advisor strong,.quote-advisor span {display:block;color:white;font-size:16px;}
+.quote-advisor span {font-size:13px;color:#d4e3eb;line-height:1.4;margin-top:3px;}
+.quote-wave {position:absolute;bottom:-20px;left:0;width:100%;height:136px;fill:none;stroke:#91d9e3;stroke-width:.85;opacity:.46;z-index:-1;}
+.quote-wave path:nth-child(4) {stroke:#ffa938;stroke-width:2.5;}
+.contact-layout-single .quote-form {border-radius:20px;box-shadow:0 16px 46px #14395610;max-width:730px;margin:auto;width:100%;}
+.contact-form.quote-form {
+  display:grid;grid-template-columns:1.12fr 1fr;gap:17px 16px;align-content:center;
+  max-height:none;overflow:visible;background:white;padding:44px 38px 34px;
+}
+.quote-form > * {grid-column:1/-1;min-width:0}
+.quote-form .quote-email {grid-column:1}
+.quote-form .quote-phone {grid-column:2}
+.contact-form.quote-form label {margin:0;gap:7px;font-size:14px;line-height:1.3;color:#15364c;letter-spacing:0;}
+.quote-form small {font-size:12px;font-weight:400;color:#607581;margin-left:5px;}
+.quote-field {position:relative;display:block;min-width:0;}
+.quote-field svg {position:absolute;top:50%;left:14px;transform:translateY(-50%);color:#587486;pointer-events:none;}
+.quote-form :is(input:not([type=checkbox]),select,textarea) {
+  display:block;min-width:0;width:100%;border:1px solid #cfdce4;background:#f9fbfc;border-radius:10px;
+  font-size:15px;font-weight:400;line-height:1.4;padding:12px 12px 12px 42px;color:#102e42;height:48px;
+}
+.quote-form select {cursor:pointer;padding-right:34px;text-overflow:ellipsis;}
+.quote-select:after {content:"";position:absolute;top:18px;right:17px;width:8px;height:8px;transform:rotate(45deg);border:solid #2b5369;border-width:0 1.7px 1.7px 0;pointer-events:none;}
+.quote-form select:invalid,.quote-form ::placeholder {color:#617785;opacity:1;}
+.quote-form select option {color:#102e42;}
+.contact-form.quote-form textarea {padding:12px 14px;height:84px;min-height:72px;resize:vertical;}
+.quote-form :is(input:not([type=checkbox]),select,textarea):focus {outline:none;background:white;border-color:#147598;box-shadow:0 0 0 3px #197b9d20;}
+.contact-form.quote-form .consent-row {align-items:center;gap:10px;font-size:13px;line-height:1.4;color:#465e6e;font-weight:400;cursor:pointer;}
+.quote-form .consent-row input {margin:0;accent-color:#135271;}
+.quote-form .btn {width:100%;justify-content:center;gap:14px;min-height:50px;border-radius:11px;background:#ffab38;color:#102e42;border:0;font-size:16px;font-weight:750;}
+.quote-form .btn:hover {background:#ffbc60;}
+.quote-form .btn:not(:disabled)::after {content:"→";font:22px/1 Arial;}
+.quote-form .form-status {margin:0;}
+@media(max-width:900px){
+  .contact-form.quote-form {padding:46px 22px 26px;gap:14px 10px}
+  .exit-popup .exit-popup-intro {padding:45px 23px 112px}
+}
+@media(max-width:760px){
+  .exit-popup {padding:12px;}
+  .exit-popup .exit-popup-dialog {display:block;max-width:500px;border-radius:19px;max-height:94dvh}
+  .exit-popup .exit-popup-intro {padding:20px 46px 18px 20px;}
+  .exit-popup .exit-popup-intro h2 {font-size:25px;margin:9px 0 0;}
+  .exit-popup-intro h2 em {display:block;}
+  .quote-caption,.quote-advisor {display:none}
+  .quote-brand {font-size:10px}
+  .quote-wave {left:50%;bottom:-28px;height:92px;opacity:.23;}
+  .exit-popup .exit-popup-close {color:white;background:#ffffff20;top:12px;right:11px}
+  .contact-form.quote-form {display:flex;flex-direction:column;gap:12px;padding:18px;}
+  .contact-form.quote-form label {width:100%;gap:5px;font-size:13px}
+  .quote-form :is(input:not([type=checkbox]),select,textarea) {font-size:16px;height:44px;min-height:44px;padding-block:9px;}
+  .contact-form.quote-form textarea {height:74px;}
+  .contact-form.quote-form .consent-row {font-size:12px;gap:9px}
+}
+
+
 `;
 
 const clientJs = `
