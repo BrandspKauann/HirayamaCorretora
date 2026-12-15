@@ -1000,6 +1000,7 @@ function layout({ title, description, route = '/', body, className = '', structu
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/behavior-v1.js"></script>
   <script defer src="/assets/app.js?v=${assetVersion}"></script>
 </head>
 <body class="${escapeHtml(className)}">
@@ -2129,6 +2130,7 @@ async function main() {
   });
 
   await fs.writeFile(path.join(outDir, 'assets', 'styles.css'), css, 'utf8');
+  await fs.copyFile(path.join(projectDir, 'assets/behavior-v1.js'), path.join(outDir, 'behavior-v1.js'));
   await fs.writeFile(path.join(outDir, 'assets', 'app.js'), clientJs, 'utf8');
   await fs.writeFile(path.join(outDir, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://www.hirayamacorretora.com.br/sitemap.xml\n', 'utf8');
   await fs.writeFile(path.join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', ...pages.map(([item]) => item ? routeFromUrl(item.url) : '').filter(Boolean).filter((route) => route !== '/'), ...posts.map((post) => post.route)].map((route) => { const post = posts.find(item => item.route === route); return `  <url><loc>${escapeHtml(new URL(route, originalOrigin).href)}</loc>${route === '/' ? '<lastmod>2026-11-22</lastmod>' : post?.editorial ? `<lastmod>${post.updatedAt || post.pubDate}</lastmod>` : ''}</url>`; }).join('\n')}\n</urlset>\n`, 'utf8');
@@ -6335,6 +6337,7 @@ document.querySelectorAll('[data-contact-form]').forEach((form) => {
         throw new Error('Não foi possível confirmar o envio. Tente novamente ou fale pelo WhatsApp.');
       }
       leadAttempts.delete(form);
+      globalThis.dispatchEvent?.(new CustomEvent('hirayama:receipt', { detail: 'ok' }));
       setFormStatus(form, 'Recebemos sua solicitação. A Hirayama vai retornar em breve.', 'success');
       form.reset();
       resetConsent(form);
@@ -6347,6 +6350,7 @@ document.querySelectorAll('[data-contact-form]').forEach((form) => {
         window.setTimeout(() => closeExitPopup(), 1400);
       }
     } catch (error) {
+      globalThis.dispatchEvent?.(new CustomEvent('hirayama:receipt', { detail: 'error' }));
       setFormStatus(form, error?.message || 'Não foi possível enviar agora. Tente novamente.', 'error');
     } finally {
       pendingLeadForms.delete(form);
@@ -6375,6 +6379,7 @@ function openExitPopup(source) {
   previousFocus = document.activeElement;
   const sourceField = exitPopup.querySelector('input[name="origem"]');
   if (sourceField && source) sourceField.value = source;
+  exitPopup.dataset.openKind = source === 'exit_intent' ? 'exit' : 'click';
   exitPopup.classList.add('open');
   exitPopup.setAttribute('aria-hidden', 'false');
   document.body.classList.add('modal-open');
