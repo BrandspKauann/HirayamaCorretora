@@ -1,5 +1,121 @@
 [
   {
+    "slug": "custo-plano-empresarial-coparticipacao-orcamento",
+    "title": "Quando a coparticipação anula a economia no plano empresarial?",
+    "seoTitle": "Quando a coparticipação anula a economia da empresa?",
+    "description": "Compare dois meses de uso de um plano de saúde com 40 pessoas. Veja como separar a mensalidade da despesa variável e planejar o orçamento da empresa.",
+    "category": "Orçamento de saúde",
+    "status": "published",
+    "editorial": true,
+    "featureStory": true,
+    "authorOrganization": true,
+    "author": "Hirayama Corretora",
+    "publishAt": "2026-12-23T18:13:09.278Z",
+    "publishedAt": "2026-12-23T18:13:09.278Z",
+    "image": "custo-plano-empresarial-coparticipacao-orcamento.webp",
+    "imageAlt": "Dois profissionais comparam propostas impressas ao lado de uma calculadora.",
+    "visualAlt": "Dois profissionais comparam propostas impressas ao lado de uma calculadora.",
+    "readTime": 2,
+    "minutes": "2 min de leitura",
+    "keywords": [
+      "plano empresarial com coparticipação",
+      "orçamento do plano de saúde",
+      "coparticipação no plano empresarial"
+    ],
+    "hashtags": [
+      "#PlanoDeSaúdeEmpresarial",
+      "#Coparticipação"
+    ],
+    "articleContent": {
+      "editorial": true,
+      "deck": "As duas propostas empatam no bimestre. Em um dos meses, só uma delas cabe no orçamento.",
+      "emphasis": "a economia no plano empresarial?",
+      "intro": "Nesta simulação, uma proposta de plano de saúde para 40 pessoas reduz a mensalidade da empresa em R$ 800. Quanto o grupo pode gastar em coparticipação antes que essa vantagem desapareça? Se a empresa pagar a conta inteira, R$ 800 em cobranças pelo uso já igualam o custo das duas opções no mês.",
+      "sections": [
+        {
+          "id": "mensalidade",
+          "title": "O que entra na conta além da mensalidade?",
+          "paragraphs": [
+            "A ANS explica que, nos planos com coparticipação, determinados atendimentos geram cobranças além da mensalidade. Peça à operadora a tabela da proposta. Confira quais serviços entram no cálculo, se há valor fixo ou percentual, sobre qual valor o percentual incide e como se aplicam eventuais limites.",
+            "Use o mesmo grupo nas duas cotações e confira se rede e acomodação são equivalentes. Para estimar o uso, consulte relatórios agregados de meses recentes, sem identificar pessoas ou diagnósticos. Se houver limites por beneficiário, peça à operadora uma simulação que os considere."
+          ],
+          "highlight": "cobranças além da mensalidade"
+        },
+        {
+          "id": "custo-por-mes",
+          "title": "A mensalidade menor perde a vantagem no segundo mês",
+          "paragraphs": [
+            "A proposta A custa R$ 500 por pessoa, ou R$ 20.000 por mês, sem coparticipação. A proposta B custa R$ 480 por pessoa, ou R$ 19.200 por mês, mais R$ 30 por consulta e R$ 10 por exame. A empresa assume todos os custos nas duas opções.",
+            "No primeiro mês, 10 consultas e 20 exames somam R$ 500 de coparticipação. A proposta B custa R$ 19.700. No segundo, 25 consultas e 35 exames somam R$ 1.100, e B chega a R$ 20.300. A mesma sequência de atendimentos custa R$ 20.000 por mês em A."
+          ],
+          "highlight": "R$ 20.000 por mês"
+        },
+        {
+          "id": "orcamento",
+          "title": "O orçamento comporta o mês de maior uso?",
+          "paragraphs": [
+            "As duas propostas custam R$ 40.000 no bimestre. Se a empresa reservou R$ 20.000 para cada mês, a proposta B exige uma margem de R$ 300 no segundo. A conta atribui a despesa ao mês do atendimento. Para planejar o caixa, confirme quando a operadora fatura cada cobrança.",
+            "Se a empresa dividir os custos com a equipe, refaça a conta com a parcela que cabe a cada parte. Leve à reunião o custo total do período, o maior gasto mensal da empresa e a parcela dos colaboradores em cada cenário."
+          ],
+          "highlight": "R$ 40.000 no bimestre"
+        }
+      ],
+      "table": {
+        "after": "custo-por-mes",
+        "caption": "Simulação para 40 pessoas com o custo integral pago pela empresa",
+        "headers": [
+          "Uso do grupo",
+          "Proposta A",
+          "Proposta B"
+        ],
+        "rows": [
+          [
+            "Mensalidade do grupo",
+            "R$ 20.000",
+            "R$ 19.200"
+          ],
+          [
+            "Mês 1 com 10 consultas e 20 exames",
+            "R$ 20.000",
+            "R$ 19.700"
+          ],
+          [
+            "Mês 2 com 25 consultas e 35 exames",
+            "R$ 20.000",
+            "R$ 20.300"
+          ],
+          [
+            "Total dos dois meses",
+            "R$ 40.000",
+            "R$ 40.000"
+          ]
+        ]
+      },
+      "sources": [
+        {
+          "label": "ANS · Contratação de plano de saúde, item 8, atualização de 16/11/2023",
+          "url": "https://www.gov.br/ans/pt-br/publicidade-ans/contratacao-plano-de-saude"
+        }
+      ],
+      "related": [
+        {
+          "label": "O que avaliar além do preço do plano empresarial",
+          "url": "/post/plano-saude-empresarial-preco-nao-basta/"
+        },
+        {
+          "label": "O que RH e financeiro precisam acompanhar na sinistralidade",
+          "url": "/post/sinistralidade-plano-saude-rh-financeiro/"
+        }
+      ],
+      "contact": {
+        "heading": "Qual proposta cabe no orçamento em um mês de uso maior?",
+        "text": "Peça à Hirayama uma análise das propostas de plano de saúde empresarial.",
+        "label": "Pedir análise das propostas",
+        "path": "/cote-agora/"
+      }
+    }
+  },
+  {
     "slug": "plano-saude-empresarial-equipes-varias-cidades",
     "title": "Plano de saúde empresarial para equipes em cidades diferentes",
     "seoTitle": "Plano de saúde empresarial em várias cidades | Hirayama",

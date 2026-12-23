@@ -1,4 +1,5 @@
 import { quoteTrialCss, quoteTrialJs } from './home-experiment.mjs';
+import { renderFeatureStory } from './feature-story.mjs';
 import { applySearch, searchCopy } from './apply-search.mjs';
 import { existsSync } from 'node:fs';
 import fs from 'node:fs/promises';
@@ -946,7 +947,7 @@ function renderMainNav(canonical) {
       ${remainingLinks.map(([label, href]) => `<a href="${href}"${href === canonical ? ' aria-current="page"' : ''}>${label}</a>`).join('')}`;
 }
 
-function layout({ title, description, route = '/', body, className = '', structuredData = [], articleImage = '', socialImage = '' }) {
+function layout({ title, description, route = '/', body, className = '', structuredData = [], articleImage = '', articleImageAlt = '', socialImage = '' }) {
   const canonical = route === '/' ? '/' : route;
   const canonicalUrl = `${originalOrigin}${canonical}`;
   const pageDescription = description || defaultMetaDescription;
@@ -964,7 +965,7 @@ function layout({ title, description, route = '/', body, className = '', structu
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
   <meta property="og:type" content="${articleImage ? 'article' : 'website'}">
   ${articleImage || socialImage ? `<meta property="og:image" content="${escapeHtml(articleImage || socialImage)}">` : ''}
-  <meta property="og:title" content="${escapeHtml(title)}">
+  <meta property="og:title" content="${escapeHtml(title)}">${articleImageAlt ? `\n  <meta property="og:image:alt" content="${escapeHtml(articleImageAlt)}">\n  <meta property="og:locale" content="pt_BR">` : ''}
   <meta property="og:description" content="${escapeHtml(pageDescription)}">
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
   <meta property="og:site_name" content="Hirayama Corretora de Seguros">
@@ -974,7 +975,7 @@ function layout({ title, description, route = '/', body, className = '', structu
   <meta name="theme-color" content="#103F3B">
   <link rel="icon" type="image/png" href="${escapeHtml(faviconHref)}">
   <link rel="apple-touch-icon" href="${escapeHtml(faviconHref)}">
-  <link rel="stylesheet" href="/assets/styles.css?v=${assetVersion}">
+  <link rel="stylesheet" href="/assets/styles.css?v=${assetVersion}">${className === 'feature-post' ? `\n  <link rel="stylesheet" href="/assets/blog/feature-story.css?v=${assetVersion}">` : ''}
   ${schemas.filter(Boolean).map((schema) => `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`).join('\n  ')}
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R0KDTES89B"></script>
@@ -1916,10 +1917,11 @@ function renderPost(post, posts) {
     title: post.seoTitle || `${post.title} | Hirayama Seguros`,
     description: post.description,
     route: post.route,
-    className: 'post-page',
+    className: post.featureStory ? 'feature-post' : 'post-page',
     articleImage: post.editorial ? imageUrl : '',
+    articleImageAlt: post.featureStory ? post.visualAlt : '',
     structuredData: [blogSchema, breadcrumbSchema, faqSchema],
-    body: `
+    body: post.featureStory ? renderFeatureStory(post, escapeHtml, canonicalUrl) : `
     <main class="article-shell">
       <article class="article-main">
         ${post.image ? `<img class="article-cover" src="${escapeHtml(post.image)}" alt="${escapeHtml(post.visualAlt || post.title)}">` : ''}
