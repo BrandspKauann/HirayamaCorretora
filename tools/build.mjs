@@ -1,4 +1,5 @@
-import { applySearch } from './apply-search.mjs';
+import { quoteTrialCss, quoteTrialJs } from './home-experiment.mjs';
+import { applySearch, searchCopy } from './apply-search.mjs';
 import { existsSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -945,7 +946,7 @@ function renderMainNav(canonical) {
       ${remainingLinks.map(([label, href]) => `<a href="${href}"${href === canonical ? ' aria-current="page"' : ''}>${label}</a>`).join('')}`;
 }
 
-function layout({ title, description, route = '/', body, className = '', structuredData = [], articleImage = '' }) {
+function layout({ title, description, route = '/', body, className = '', structuredData = [], articleImage = '', socialImage = '' }) {
   const canonical = route === '/' ? '/' : route;
   const canonicalUrl = `${originalOrigin}${canonical}`;
   const pageDescription = description || defaultMetaDescription;
@@ -962,12 +963,12 @@ function layout({ title, description, route = '/', body, className = '', structu
   <meta name="description" content="${escapeHtml(pageDescription)}">
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
   <meta property="og:type" content="${articleImage ? 'article' : 'website'}">
-  ${articleImage ? `<meta property="og:image" content="${escapeHtml(articleImage)}">` : ''}
+  ${articleImage || socialImage ? `<meta property="og:image" content="${escapeHtml(articleImage || socialImage)}">` : ''}
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(pageDescription)}">
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
   <meta property="og:site_name" content="Hirayama Corretora de Seguros">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary">${socialImage ? `\n  <meta name="twitter:image" content="${escapeHtml(socialImage)}">` : ''}
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(pageDescription)}">
   <meta name="theme-color" content="#103F3B">
@@ -1000,7 +1001,7 @@ function layout({ title, description, route = '/', body, className = '', structu
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/behavior-v1.js"></script>
+  <script defer src="/behavior-v1.js?v=${assetVersion}"></script>
   <script defer src="/assets/app.js?v=${assetVersion}"></script>
 </head>
 <body class="${escapeHtml(className)}">
@@ -1485,6 +1486,42 @@ ${heroGallery.map(({image, title, href, topics}, index) => `
   });
 }
 
+function renderHealthPlanPage(item) {
+  const route = routeFromUrl(item.url);
+  const { title, description, heading } = searchCopy[route];
+  const image = '/assets/hero/saude.webp';
+  const links = usefulLinks(item);
+  const quote = links.find(link => link.href.includes('/cotacao/saude/empresarial'));
+  const whatsapp = links.find(link => link.href.startsWith('https://wa.me/'));
+  return layout({
+    title, description, route, className: 'service-page',
+    socialImage: originalOrigin + image,
+    body: `
+    <section class="subhero">
+      <div>
+        <p class="eyebrow">Hirayama Corretora</p>
+        <h1>${escapeHtml(heading)}</h1>
+        <p>${escapeHtml(description)}</p>
+        ${renderCtas([
+          { href: quote.href, text: 'Fazer cotação online' },
+          { href: whatsapp.href, text: 'Falar pelo WhatsApp' }
+        ], true)}
+      </div>
+      <img src="${image}" width="1402" height="1122" style="height: auto" alt="Médica e paciente consultam um tablet">
+    </section>
+    <section class="section article-body">
+      <h2>O que preparar para a cotação?</h2>
+      <p>Conte quantos colaboradores e dependentes vão participar, separe o total por faixa etária e liste as cidades onde a equipe precisa de atendimento. Se a empresa já tem um plano, anote a data de renovação e os hospitais que gostaria de manter.</p>
+      <h2>Como comparar as propostas?</h2>
+      <p><strong>Rede credenciada.</strong> Confira se cada hospital ou laboratório faz parte do plano cotado. Se a empresa tem filiais, <a href="/post/plano-saude-empresarial-equipes-varias-cidades/">compare a rede em cada cidade</a>.</p>
+      <p><strong>Mensalidade e coparticipação.</strong> Use o mesmo grupo nas cotações. Peça o valor mensal por faixa etária e confira se há cobranças adicionais por consulta ou exame.</p>
+      <p><strong>Condições do contrato.</strong> Pergunte como funcionam o reajuste, a inclusão de dependentes e os prazos de carência. Anote o que ainda precisa de confirmação por escrito.</p>
+      <h2>Quer revisar uma proposta com a Hirayama?</h2>
+      <p>No <a href="/cote-agora/">formulário de contato</a>, selecione “Plano de saúde” e indique o que quer comparar. Se a equipe precisa de atendimento no exterior, conheça a <a href="${healthSiteUrl}">consultoria em saúde internacional</a>.</p>
+    </section>`
+  });
+}
+
 function renderServicePage(item, fallbackTitle) {
   const lines = cleanLines(item);
   const titleIndex = Math.max(0, lines.findIndex((line) => /SEGURO|PLANO|CONSÓRCIO/i.test(line)));
@@ -1680,6 +1717,7 @@ function renderContact(item) {
         <p class="eyebrow">Atendimento</p>
         <h1>Fale agora mesmo com a Hirayama!</h1>
         <p>Preencha o formulário e selecione o serviço desejado para a equipe entender o contexto antes do retorno.</p>
+        <a class="text-link" href="/plano-de-saúde/">Comparar planos de saúde empresariais</a>
       </div>
       <img src="${escapeHtml(primaryImage(item))}" alt="Atendimento por telefone">
     </section>
@@ -2096,9 +2134,10 @@ async function main() {
   ];
 
   const consortiumPage = { ...pageByPath(data, 'cons'), url: `https://www.hirayamacorretora.com.br${consortiumSiteUrl}` };
+  const healthPlanPage = pageByPath(data, 'plano-de-sa');
   const pages = [
     [home, renderHome(home, posts)],
-    [pageByPath(data, 'plano-de-sa'), renderServicePage(pageByPath(data, 'plano-de-sa'), 'PLANO DE SAÚDE')],
+    [healthPlanPage, renderHealthPlanPage(healthPlanPage)],
     [pageByPath(data, 'seguro-autom'), renderServicePage(pageByPath(data, 'seguro-autom'), 'SEGURO AUTOMÓVEL')],
     [pageByPath(data, 'seguro-de-vida'), renderServicePage(pageByPath(data, 'seguro-de-vida'), 'SEGURO DE VIDA')],
     [consortiumPage, renderConsortiumPage(consortiumPage)],
@@ -6064,6 +6103,7 @@ body.modal-open {
 }
 
 
+${quoteTrialCss}
 `;
 
 const clientJs = `
@@ -6289,6 +6329,7 @@ const LEADS_ENDPOINT = 'https://gestao-sites-two.vercel.app/api/leads/forms/hira
 const leadAttempts = new WeakMap();
 const pendingLeadForms = new WeakSet();
 
+${quoteTrialJs}
 document.querySelectorAll('[data-contact-form]').forEach((form) => {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();

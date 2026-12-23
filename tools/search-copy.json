@@ -5,9 +5,10 @@
     "heading": "Seguros e saúde para <em>sua empresa</em>"
   },
   "/plano-de-saúde/": {
-    "title": "Plano de saúde empresarial | Compare redes e peça cotação",
-    "description": "Quais hospitais sua equipe precisa manter? Informe as cidades e o perfil dos participantes para comparar redes e pedir uma cotação de plano de saúde.",
-    "heading": "Plano de saúde para sua equipe"
+    "title": "Plano de Saúde Empresarial | Compare e Faça sua Cotação",
+    "description": "Compare a rede de hospitais, as mensalidades e a coparticipação nas cidades da sua equipe. Peça uma cotação de plano de saúde empresarial à Hirayama.",
+    "heading": "Plano de saúde empresarial",
+    "lastmod": "2026-12-23"
   },
   "/seguro-automóvel/": {
     "title": "Seguro auto | Compare franquias e solicite uma cotação",
@@ -22,7 +23,8 @@
   "/cote-agora/": {
     "title": "Cotação de seguros e benefícios | Fale com a Hirayama",
     "description": "Escolha o serviço e informe o que precisa comparar. Para uma renovação, inclua a data de vencimento e o que quer manter no contrato.",
-    "heading": "O que você precisa cotar?"
+    "heading": "O que você precisa cotar?",
+    "lastmod": "2026-12-23"
   },
   "/downloads/": {
     "title": "Materiais de seguros para baixar | Hirayama",

@@ -26,6 +26,28 @@
   ui.append(style,section,pref)
   document.body.append(container)
   const read=()=>{try{return localStorage.getItem(choice)}catch{return null}}
+  // On the home page a random UUID assigns the layout. Reuse the consented
+  // session when possible. No analytics storage or requests before permission.
+  function sessionId(){
+    if (read()==='yes') {
+      try{
+        const prev=JSON.parse(sessionStorage.getItem(key))
+        if(prev && Date.now()-prev.at<1800000 && /^[0-9a-f]{8}-[0-9a-f-]{27}$/.test(prev.sid))return prev.sid
+      }catch{}
+    }
+    return crypto.randomUUID()
+  }
+  const eligible=location.pathname==='/' && !!document.querySelector('.home-hero') && !!document.querySelector('[data-exit-popup] [data-contact-form]') && !!crypto.randomUUID
+  let initial=eligible?sessionId():null
+  if(initial)document.documentElement.dataset.quoteTrial=initial[0]<'8'?'popup':'inline'
+  function newId(){
+    // Retain the same arm if a 30-minute observation expires on the same page.
+    let id=crypto.randomUUID()
+    if(eligible && (id[0]<'8') !== (document.documentElement.dataset.quoteTrial==='popup')){
+      id=(parseInt(id[0],16)^8).toString(16)+id.slice(1)
+    }
+    return id
+  }
   let stop
   function configure(consent) {
     stop?.();stop=null
@@ -44,10 +66,8 @@
     if(!crypto.randomUUID)return
     const controller=new AbortController()
     const on=(el,event,fn)=>el.addEventListener(event,fn,{capture:true,passive:true,signal:controller.signal})
-    let sid=crypto.randomUUID(),visit,begin,seq,events=[],path,mode,formStarted,entered,lastMouse=0,lastScroll=0,lastClick=-10000,shapeAt=-10000
-    try{const previous=JSON.parse(sessionStorage.getItem(key))
-      if(previous && Date.now()-previous.at<1800000)sid=previous.sid
-    }catch{}
+    let sid=initial || (eligible?newId():sessionId()),visit,begin,seq,events=[],path,mode,formStarted,entered,lastMouse=0,lastScroll=0,lastClick=-10000,shapeAt=-10000
+    initial=null
     const origin=()=>{
       try{
         if(new URLSearchParams(location.search).has('utm_source'))return 'Campanha'
@@ -71,7 +91,9 @@
       try{sessionStorage.setItem(key,JSON.stringify({sid,at:Date.now()}))}catch{}
       fetch(endpoint,{method:'POST',body:payload,credentials:'omit',keepalive:true,referrerPolicy:'no-referrer',signal:controller.signal}).catch(()=>{})
     }
+    let seen=false
     function reset(){
+      seen=false
       flush();path=route();visit=crypto.randomUUID();begin=performance.now();seq=0;mode='inline';formStarted=false;entered=false;shapeAt=-10000
     }
     const clamp=n=>Math.max(0,Math.min(1000,Math.round(n)))
@@ -104,6 +126,13 @@
     }
     function sync(){
       if(route()!==path){reset();record('entry')}
+      if(!seen && eligible && document.documentElement.dataset.quoteTrial==='inline' && !document.hidden){
+        const rect=document.querySelector('.home-quote form')?.getBoundingClientRect()
+        if(rect && Math.min(rect.bottom,innerHeight)-Math.max(rect.top,0)>=Math.min(100,rect.height/2) && rect.height>0){
+          seen=true
+          record('open')
+        }
+      }
       const modal=visibleModal()
       if(modal&&mode==='inline'){
         mode=modal.dataset.openKind==='exit'?'exit':modal.dataset.openKind==='click'||performance.now()-lastClick<1200?'click':'auto'
@@ -146,7 +175,7 @@
     on(window,'hirayama:receipt',ev=>record(ev.detail==='ok'?'ok':'error'))
     on(window,'pagehide',()=>record('leave'))
     on(document,'visibilitychange',()=>{if(document.hidden)record('leave');else record('back')})
-    const clock=setInterval(()=>{if(document.hidden)return;sync();if(performance.now()-begin>1800000){sid=crypto.randomUUID();reset();record('entry');sync()}},400)
+    const clock=setInterval(()=>{if(document.hidden)return;sync();if(performance.now()-begin>1800000){sid=newId();reset();record('entry');sync()}},400)
     const timer=setInterval(flush,7000)
     return ()=>{controller.abort();clearInterval(clock);clearInterval(timer);events=[]}
   }

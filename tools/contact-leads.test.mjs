@@ -4,7 +4,8 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 
-const script = readFileSync(new URL("../site/assets/app.js", import.meta.url), "utf8");
+const output = process.env.HIRAYAMA_BUILD_PREVIEW === "1" ? ".build-preview" : "site";
+const script = readFileSync(new URL(`../${output}/assets/app.js`, import.meta.url), "utf8");
 const start = script.indexOf("const setFormStatus");
 const end = script.indexOf("const exitPopup =", start);
 
