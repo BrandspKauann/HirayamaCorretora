@@ -1860,20 +1860,37 @@ function renderVideos() {
   });
 }
 
+function publicationDay(dateLine) {
+  const match = normalizeSearch(dateLine).trim().match(/^(\d{1,2}) de ([a-z]+)\.? de (\d{4})$/);
+  if (!match) return;
+  const [, day, name, year] = match;
+  const months = ['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const month = months.findIndex(value => name === value || name === value.slice(0, 3)) + 1;
+  if (!month) return;
+  const iso = `${year}-${String(month).padStart(2, '0')}-${day.padStart(2, '0')}`;
+  const parsed = new Date(iso);
+  if (Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === iso) return iso;
+}
+
+function knownDate(value) {
+  return typeof value === 'string' && Number.isFinite(Date.parse(value)) ? value : undefined;
+}
+
 function renderPost(post, posts) {
   const sameCategory = posts.filter((candidate) => candidate.route !== post.route && candidate.category === post.category);
   const recent = [...sameCategory, ...posts.filter((candidate) => candidate.route !== post.route && candidate.category !== post.category)].slice(0, 3);
   const articleSections = post.articleContent?.sections || [];
   const canonicalUrl = `${originalOrigin}${post.route}`;
   const imageUrl = post.image?.startsWith('http') ? post.image : `${originalOrigin}${post.image || ''}`;
+  const datePublished = knownDate(post.pubDate) || knownDate(post.publishAt) || publicationDay(post.dateLine);
   const blogSchema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.description,
     image: imageUrl,
-    datePublished: post.pubDate || post.publishAt || new Date().toISOString(),
-    dateModified: post.updatedAt || post.pubDate || post.publishAt || new Date().toISOString(),
+    datePublished,
+    dateModified: knownDate(post.updatedAt) || datePublished,
     author: { '@type': post.authorOrganization ? 'Organization' : 'Person', name: post.author || 'Ewerton Hirayama' },
     publisher: { '@type': 'Organization', name: 'Hirayama Corretora de Seguros', url: originalOrigin },
     mainEntityOfPage: canonicalUrl,
@@ -5290,6 +5307,9 @@ body.modal-open {
 }
 .cookie-bar.show { display: flex; }
 .cookie-bar p { margin: 0; }
+@media (max-width: 1000px) {
+  body:not(.new-home) .cookie-bar.show + .floating-socials { display: none; }
+}
 .will-reveal {
   opacity: 0;
   transform: translateY(18px);
