@@ -846,6 +846,7 @@ function renderArticleContent(post) {
             <h2>Fontes oficiais e próximos passos</h2>
             <ul class="article-checklist">${content.sources.map(([label, href]) => `<li><a href="${escapeHtml(href)}" target="_blank" rel="noopener">${escapeHtml(label)}</a></li>`).join('')}</ul>
           </section>` : ''}
+          ${post.serviceLink ? '<p>' + escapeHtml(post.serviceLink.text) + ' <a class="text-link" href="' + escapeHtml(post.serviceLink.href) + '">' + escapeHtml(post.serviceLink.label) + '</a>.</p>' : ''}
           <section class="article-closing">
             <h2>Diagnóstico primeiro, produto depois.</h2>
             <p>${escapeHtml(content.closing)}</p>
@@ -1874,7 +1875,8 @@ function publicationDay(dateLine) {
 }
 
 function knownDate(value) {
-  return typeof value === 'string' && Number.isFinite(Date.parse(value)) ? value : undefined;
+  if (typeof value !== 'string' || !Number.isFinite(Date.parse(value))) return;
+  return /^\d{4}-\d{2}-\d{2}(?:T|$)/.test(value) ? value : new Date(value).toISOString();
 }
 
 function renderPost(post, posts) {
@@ -2141,14 +2143,19 @@ async function main() {
     }
   }
   const posts = [
-    ...publishedScheduledPosts.map((post) => enhancePost({
-      ...post,
-      route: `/post/${post.slug}/`,
-      author: post.author || 'Ewerton Hirayama',
-      image: post.image ? `/assets/blog/scheduled/${post.image}` : '',
-      dateLine: post.publishAt ? new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' }).format(new Date(post.publishAt)) : '',
-      pubDate: post.publishAt || ''
-    })),
+    ...publishedScheduledPosts.map((post) => {
+      // A live batch may predate the original plan. Ignore later import timestamps.
+      const pubDate = Date.parse(post.publishedAt) < Date.parse(post.publishAt)
+        ? post.publishedAt : post.publishAt;
+      return enhancePost({
+        ...post,
+        route: `/post/${post.slug}/`,
+        author: post.author || 'Ewerton Hirayama',
+        image: post.image ? `/assets/blog/scheduled/${post.image}` : '',
+        dateLine: pubDate ? new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' }).format(new Date(pubDate)) : '',
+        pubDate: pubDate || ''
+      });
+    }),
     ...sourcePosts
   ];
 

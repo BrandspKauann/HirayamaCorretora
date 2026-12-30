@@ -27,7 +27,11 @@ export function applySearch(root) {
           if (['BlogPosting','Article','NewsArticle'].includes(node['@type'])) {
             node.headline=h1.replace(/<[^>]*>/g,'');
             node.description=description;
-            node.dateModified='2026-12-14';
+            const revision = copy[route].lastmod || '2026-12-14';
+            node.dateModified = [node.datePublished, node.dateModified].reduce(
+              (latest, stamp) => Date.parse(stamp) > Date.parse(latest) ? stamp : latest,
+              revision
+            );
           }
           if(node['@type']==='WebPage') {node.name=title;node.description=description;}
         }
